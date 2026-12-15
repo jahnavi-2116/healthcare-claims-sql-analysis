@@ -13,7 +13,7 @@ The web dashboard (`dashboard/web/index.html`) is the reference: open it next to
 
 ## 1. Load the data (10 minutes)
 
-1. Open Power BI Desktop > Blank report.
+1. Open Power BI Desktop > Blank report. File > Options and settings > Options > Current File > Data Load: untick **Autodetect new relationships after data is loaded** and **Auto date/time**.
 2. **Fast way:** Home > Get data > Text/CSV, pick `dashboard/data/dim_date.csv` > Load. Repeat for the other eight files.
    **Exact-types way:** follow the steps at the top of `load_tables.pq` (one parameter, then one blank query per table).
 3. View > Themes > Browse for themes > `dashboard/powerbi/theme.json`.
@@ -73,7 +73,7 @@ Canvas: View > Page view > Fit to page; Page format > Canvas settings > 16:9. Gi
 ### Page 1: Overview
 1. Six **Card (new)** visuals in a row: Patients Seen, Visits, Total Cost, Coverage %, Readmission Rate 30d, A1c Testing Rate. Card titles: "Patients seen", "Visits", "Total cost", "Payer coverage", "30-day readmissions", "HbA1c testing".
 2. **Line chart** "Monthly visits by care setting (3-month rolling average)": X-axis `dim_date[month]` (turn off the date hierarchy: click the arrow on the field > `month`), Y-axis Visits 3M Rolling Avg, Legend `fact_encounter[care_setting]`. Filters pane > `care_setting` > Top N > Top 3 by Visits.
-3. **Clustered bar chart** "Total cost by payer": Y-axis `dim_payer[payer_name]`, X-axis Total Cost, Legend `dim_payer[ownership]`, sorted by Total Cost descending. Format > Bars > Colors: GOVERNMENT `#257DE0`, PRIVATE `#F47230`, NO_INSURANCE `#00B894` (Power BI orders the legend alphabetically, so set these by hand). Data labels on.
+3. **Stacked bar chart** "Total cost by payer" (stacked, so each payer's single bar stays full width): Y-axis `dim_payer[payer_name]`, X-axis Total Cost, Legend `dim_payer[ownership]`, sorted by Total Cost descending. Format > Bars > Colors: GOVERNMENT `#257DE0`, PRIVATE `#F47230`, NO_INSURANCE `#00B894` (Power BI orders the legend alphabetically, so set these by hand). Data labels on.
 4. Small **Multi-row card** in a corner: DQ Checks Passed, DQ Checks Failed, DQ Checks Info.
 
 ### Page 2: Cost drivers
@@ -88,8 +88,8 @@ Canvas: View > Page view > Fit to page; Page format > Canvas settings > 16:9. Gi
 4. **Text box**: "Transfers and follow-on stays that start within a day of discharge are linked into one episode, as CMS does for transfers. Counting each stay separately would show 19.2% instead of 10.3% (see q04b). The 16 readmissions come from 6 patients."
 
 ### Page 4: Payers & PMPM
-1. **Clustered bar chart** "Payer-paid cost per member per month": Y `payer_name`, X Paid PMPM, Legend `ownership` with the same colours as page 1. Visual filter: `ownership` is not NO_INSURANCE (an uninsured patient has no plan paying).
-2. **Clustered bar chart** "Out-of-pocket cost per patient": Y `payer_name`, X Out of Pocket per Patient, Legend `ownership`.
+1. **Stacked bar chart** "Payer-paid cost per member per month": Y `payer_name`, X Paid PMPM, Legend `ownership` with the same colours as page 1. Visual filter: `ownership` is not NO_INSURANCE (an uninsured patient has no plan paying).
+2. **Stacked bar chart** "Out-of-pocket cost per patient": Y `payer_name`, X Out of Pocket per Patient, Legend `ownership`.
 3. **Matrix** "Member months and PMPM by payer and year": Rows `payer_name`, Columns `dim_date[year]`, Values Member Months, Paid PMPM.
 
 ### Page 5: Diabetes care gap
@@ -100,7 +100,8 @@ Canvas: View > Page view > Fit to page; Page format > Canvas settings > 16:9. Gi
 
 ### Page 6: Data quality
 1. Cards: DQ Checks Passed, DQ Checks Failed, DQ Checks Info.
-2. **Table**: `dq_summary[category]`, `check_name`, `expected`, `actual`, `status`. Conditional formatting > `status` > Background colour > Rules: PASS `#0AAC23` at 85% transparency, FAIL `#DC3C3D`, INFO `#B3B3B3`.
+2. **Table**: `dq_summary[category]`, `check_name`, `expected`, `actual`, `status`.
+3. Optional status colour (colour rules need numbers, so use a small measure): `Status Color = SWITCH ( SELECTEDVALUE ( dq_summary[status] ), "PASS", "#CAECC8", "FAIL", "#F9BEBE", "#E0E0E0" )`, then Format > Cell elements > status > Background color > fx > Format style: Field value > Status Color.
 
 ## 6. Check the numbers
 

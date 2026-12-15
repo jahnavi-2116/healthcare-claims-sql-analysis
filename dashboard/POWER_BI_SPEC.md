@@ -1,12 +1,12 @@
 # Power BI dashboard: build spec
 
-This is the blueprint for `healthcare_claims.pbix`. Everything the report needs is already in the database as the `mart` views (see `sql/04_views.sql`), so the dashboard holds no business logic of its own: every number on it can be traced back to a SQL file in this repo.
+This is the design spec for `healthcare_claims.pbix`. To build it, follow [`powerbi/BUILD_GUIDE.md`](powerbi/BUILD_GUIDE.md), which uses the kit in [`powerbi/`](powerbi/): a theme, every measure in one pasteable file, typed load queries and a click-by-click guide. The finished interactive version of the same report is the web dashboard in [`web/`](web/). Everything the report needs is already in the database as the `mart` views (see `sql/04_views.sql`), so the dashboard holds no business logic of its own: every number on it can be traced back to a SQL file in this repo.
 
 ## 1. Connect
 
 **Option A, live database (recommended):** Power BI Desktop > Get data > PostgreSQL database > server `localhost`, database `healthcare` > Import mode. Pick the nine views in the `mart` schema.
 
-**Option B, no database:** Get data > Text/CSV and load the nine files in `dashboard/data/` (produced by `scripts/run_all.sh`).
+**Option B, no database:** Get data > Text/CSV and load the nine files in `dashboard/data/` (produced by `scripts/run_all.sh`), or paste the typed queries in `powerbi/load_tables.pq`.
 
 ## 2. Data model (star schema)
 
@@ -19,7 +19,7 @@ This is the blueprint for `healthcare_claims.pbix`. Everything the report needs 
 | `fact_prescription` | one row per prescription | `medication_id` |
 | `fact_readmission` | one row per index hospital episode | `patient_id` + `discharge_date` |
 | `fact_member_month` | one row per patient per payer per month enrolled | `patient_id` + `payer_id` + `month` |
-| `fact_diabetes_measure` | one row per patient in the diabetes measure | `patient_id` |
+| `fact_diabetes_measure` | one row per patient in the diabetes measure, with `measure_age_band` (age at the end of the measure window) | `patient_id` |
 | `dq_summary` | one row per data quality check | `check_name` |
 
 Relationships (all one-to-many, single direction, from dimension to fact):
@@ -34,74 +34,37 @@ Then: mark `dim_date` as the date table (Table tools > Mark as date table > `dat
 
 ## 3. DAX measures
 
-Put these in a dedicated `_Measures` table (Enter data > empty table) so they are easy to find.
+All 31 measures live in [`powerbi/measures.dax`](powerbi/measures.dax), in a `_Measures` table, and are added in one step from DAX query view. Each section of that file names the SQL file it mirrors.
 
-```DAX
--- Volume
-Visits = COUNTROWS ( fact_encounter )
-Patients Seen = DISTINCTCOUNT ( fact_encounter[patient_id] )
+| Group | Measures |
+|---|---|
+| Volume | Visits, Patients Seen, Patients With Cost |
+| Cost (q05) | Visit Cost, Rx Cost, Total Cost, Total Payer Paid, Total Patient Paid, Coverage %, Cost per Visit, Out of Pocket per Patient |
+| Cost drivers (q06) | Visit Cost % of Total, Cumulative Visit Cost %, In Top 80% |
+| Trend (q03) | Visits Prior Month, Visits MoM %, Visits 3M Rolling Avg |
+| Readmissions (q04) | Index Episodes, Readmissions 30d, Readmission Rate 30d |
+| PMPM (q10) | Member Months, Paid PMPM, Cost PMPM |
+| Diabetes (q08) | Diabetic Patients, A1c Tested, A1c Testing Rate, A1c Care Gap Patients, A1c Control Rate |
+| Data quality | DQ Checks Passed, DQ Checks Failed, DQ Checks Info |
 
--- Cost (visits + prescriptions)
-Visit Cost = SUM ( fact_encounter[total_cost] )
-Rx Cost = SUM ( fact_prescription[total_cost] )
-Total Cost = [Visit Cost] + [Rx Cost]
-Total Payer Paid = SUM ( fact_encounter[payer_paid] ) + SUM ( fact_prescription[payer_paid] )
-Total Patient Paid = [Total Cost] - [Total Payer Paid]
-Coverage % = DIVIDE ( [Total Payer Paid], [Total Cost] )
-Cost per Visit = DIVIDE ( [Visit Cost], [Visits] )
-
--- Trend
-Visits Prior Month =
-    CALCULATE ( [Visits], DATEADD ( dim_date[date], -1, MONTH ) )
-Visits MoM % = DIVIDE ( [Visits] - [Visits Prior Month], [Visits Prior Month] )
-Visits 3M Rolling Avg =
-    -- average of the months that have data, so the first months match q03
-    AVERAGEX (
-        CALCULATETABLE (
-            VALUES ( dim_date[month] ),
-            DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH )
-        ),
-        [Visits]
-    )
-
--- Readmissions (logic matches sql/03_analysis/q04_readmissions_30day.sql)
-Index Episodes = COUNTROWS ( fact_readmission )
-Readmissions 30d = SUM ( fact_readmission[is_readmitted_30d] )
-Readmission Rate 30d = DIVIDE ( [Readmissions 30d], [Index Episodes] )
-
--- PMPM (logic matches q10_pmpm_by_payer.sql)
-Member Months = COUNTROWS ( fact_member_month )
-Paid PMPM = DIVIDE ( [Total Payer Paid], [Member Months] )
-Cost PMPM = DIVIDE ( [Total Cost], [Member Months] )
-
--- Diabetes HbA1c measure (logic matches q08_diabetes_a1c_care_gap.sql)
-Diabetic Patients = COUNTROWS ( fact_diabetes_measure )
-A1c Tested = SUM ( fact_diabetes_measure[is_tested] )
-A1c Testing Rate = DIVIDE ( [A1c Tested], [Diabetic Patients] )
-A1c Care Gap Patients = [Diabetic Patients] - [A1c Tested]
-A1c Control Rate = DIVIDE ( SUM ( fact_diabetes_measure[is_controlled] ), [A1c Tested] )
-
--- Data quality
-DQ Checks Passed =
-    CALCULATE ( COUNTROWS ( dq_summary ), dq_summary[status] = "PASS" )
-DQ Checks Failed =
-    CALCULATE ( COUNTROWS ( dq_summary ), dq_summary[status] = "FAIL" ) + 0
-```
+Two definitions worth knowing:
+- **Out of Pocket per Patient** divides by Patients With Cost (anyone with a visit or a prescription under that payer), which is how q05 counts patients.
+- **Visits 3M Rolling Avg** averages only the months that have data, so the first months of the window match q03.
 
 Formats: cost measures as currency with 0 decimals; `%` measures as percentage with 1 decimal; PMPM as currency with 0 decimals.
 
 ## 4. Pages
 
-Every page has the same filter row at the top: a `dim_date[date]` between-slicer, a `dim_payer[ownership]` slicer and a `dim_patient[age_band]` slicer.
+Every page has the same filter row at the top, matching the web dashboard: a `dim_date[year]` slicer, a `dim_payer[ownership]` slicer and a `dim_patient[age_band]` slicer, synced across pages. The payer slicer does not reach readmissions (an episode can span payers), and the year and payer slicers do not reach the diabetes measure (it has its own 12-month window).
 
 ### Page 1: Overview
 - **Card row:** Patients Seen, Visits, Total Cost, Coverage %, Readmission Rate 30d, A1c Testing Rate
 - **Line chart:** `dim_date[month]` on the axis, Visits 3M Rolling Avg as the value, `fact_encounter[care_setting]` as the legend (top 3 settings through a Top N visual filter)
 - **Bar chart:** Total Cost by `dim_payer[payer_name]`, sorted descending
-- **Small card, bottom right:** DQ Checks Passed and DQ Checks Failed (should read 28 and 0)
+- **Small card, bottom right:** DQ Checks Passed, Failed and Info (should read 28, 0 and 4)
 
 ### Page 2: Cost drivers
-- **Bar chart (horizontal):** Visit Cost by `fact_encounter[reason]`, Top 10 filter, with a tooltip showing Visits and Cost per Visit
+- **Bar chart (horizontal):** Visit Cost % of Total by `fact_encounter[reason]`, Top 10 filter, bars coloured by In Top 80%, tooltip with Cumulative Visit Cost %, Visits and Cost per Visit
 - **Table:** reason, Visits, Patients Seen, Visit Cost, Cost per Visit
 - **Matrix:** `care_setting` rows × `dim_date[year]` columns, Visit Cost values
 
@@ -109,21 +72,25 @@ Every page has the same filter row at the top: a `dim_date[date]` between-slicer
 - **Cards:** Index Episodes, Readmissions 30d, Readmission Rate 30d
 - **Column chart:** Readmission Rate 30d by `dim_date[year]`
 - **Bar chart:** Readmission Rate 30d by `fact_readmission[reason]` (visual filter: Index Episodes >= 5, so tiny groups don't mislead)
-- **Text box:** "Same-day transfers are linked into one episode. Counting each stay separately would show 19.2% instead of 10.3% (see q04b)."
+- **Text box:** "Transfers and follow-on stays that start within a day of discharge are linked into one episode. Counting each stay separately would show 19.2% instead of 10.3% (see q04b)."
 
 ### Page 4: Payers and PMPM
 - **Matrix:** `dim_payer[payer_name]` rows × `dim_date[year]` columns, values Member Months, Paid PMPM
-- **Bar chart:** Paid PMPM by payer_name, colored by ownership
-- **Bar chart:** Total Patient Paid divided by Patients Seen by payer (out-of-pocket per patient)
+- **Bar chart:** Paid PMPM by payer_name, colored by ownership (uninsured left out: no plan pays)
+- **Bar chart:** Out of Pocket per Patient by payer, colored by ownership
 
 ### Page 5: Diabetes care gap
-- **Cards:** Diabetic Patients, A1c Testing Rate, A1c Care Gap Patients
-- **Bar chart:** A1c Testing Rate by `dim_patient[age_band]`
-- **Table (outreach list):** `fact_diabetes_measure` filtered to `is_tested = 0`, showing patient_id, age_band and last_a1c_date. This is the list a care team would work from.
+- **Cards:** Diabetic Patients, A1c Testing Rate, A1c Care Gap Patients, A1c Control Rate
+- **Bar chart:** A1c Testing Rate by `fact_diabetes_measure[measure_age_band]` (18-44, 45-64, 65-75, the bands q08 uses)
+- **Table (outreach list):** `fact_diabetes_measure` filtered to `is_tested = 0`, showing patient_id, measure_age_band and last_a1c_date. This is the list a care team would work from.
+
+### Page 6: Data quality
+- **Cards:** DQ Checks Passed, Failed and Info
+- **Table:** `dq_summary` with status coloured (PASS green, FAIL red, INFO gray)
 
 ## 5. Check the numbers before publishing
 
-With no slicers applied, the cards should match the SQL results in `results/`:
+With no slicers applied, the cards should match the SQL results in `results/`. The full list, with filtered spot checks, is in section 6 of `powerbi/BUILD_GUIDE.md`.
 
 | Measure | Expected | From |
 |---|---|---|
@@ -135,4 +102,4 @@ With no slicers applied, the cards should match the SQL results in `results/`:
 | A1c Testing Rate | 74.5% (70 of 94) | `q08_diabetes_a1c_care_gap.csv` |
 
 ## 6. Save
-Save as `dashboard/healthcare_claims.pbix`, export each page as a PNG into `dashboard/screenshots/`, and add the Overview screenshot to the README.
+Save as `dashboard/healthcare_claims.pbix`, export each page as a PNG into `docs/dashboard/powerbi/`, and add the Overview screenshot to the README.

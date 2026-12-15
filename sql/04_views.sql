@@ -51,7 +51,7 @@ SELECT e.encounter_id,
        e.total_claim_cost                              AS total_cost,
        e.payer_coverage                                AS payer_paid,
        e.total_claim_cost - e.payer_coverage           AS patient_paid,
-       EXTRACT(EPOCH FROM (e.stop_ts - e.start_ts)) / 3600.0 AS duration_hours
+       ROUND(EXTRACT(EPOCH FROM (e.stop_ts - e.start_ts)) / 3600.0, 2) AS duration_hours
 FROM core.encounters e CROSS JOIN ref.study_period sp
 WHERE e.start_ts::date BETWEEN sp.start_date AND sp.end_date;
 
@@ -121,7 +121,8 @@ WITH my AS (
     FROM ref.study_period
 ),
 den AS (
-    SELECT p.patient_id
+    SELECT p.patient_id,
+           EXTRACT(YEAR FROM AGE(my.my_end, p.birth_date))::int AS age
     FROM core.patients p CROSS JOIN my
     WHERE EXTRACT(YEAR FROM AGE(my.my_end, p.birth_date)) BETWEEN 18 AND 75
       AND (p.death_date IS NULL OR p.death_date > my.my_end)
@@ -140,7 +141,10 @@ latest AS (
     WHERE o.observed_ts::date BETWEEN my.my_start AND my.my_end
     ORDER BY o.patient_id, o.observed_ts DESC
 )
-SELECT d.patient_id, l.last_a1c_date, l.last_a1c,
+SELECT d.patient_id,
+       -- age bands used by the HEDIS-style measure (same as q08)
+       CASE WHEN d.age < 45 THEN '18-44' WHEN d.age < 65 THEN '45-64' ELSE '65-75' END AS measure_age_band,
+       l.last_a1c_date, l.last_a1c,
        (l.patient_id IS NOT NULL)::int          AS is_tested,
        COALESCE(l.last_a1c < 8.0, FALSE)::int   AS is_controlled
 FROM den d LEFT JOIN latest l USING (patient_id);

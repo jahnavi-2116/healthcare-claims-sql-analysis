@@ -1,33 +1,33 @@
 category,check_name,expected,actual,status,checked_at
-Completeness,Row count raw vs core: patients,1117,1117,PASS,2026-12-15 01:39:41.208032+00
-Completeness,Row count raw vs core: organizations,1352,1352,PASS,2026-12-15 01:39:41.208032+00
-Completeness,Row count raw vs core: providers,1352,1352,PASS,2026-12-15 01:39:41.208032+00
-Completeness,Row count raw vs core: payers,10,10,PASS,2026-12-15 01:39:41.208032+00
-Completeness,Row count raw vs core: payer_transitions,46486,46486,PASS,2026-12-15 01:39:41.208032+00
-Completeness,Row count raw vs core: encounters,63542,63542,PASS,2026-12-15 01:39:41.208032+00
-Completeness,Row count raw vs core: conditions,39830,39830,PASS,2026-12-15 01:39:41.208032+00
-Completeness,Row count raw vs core: medications,54579,54579,PASS,2026-12-15 01:39:41.208032+00
-Completeness,Row count raw vs core: procedures,179416,179416,PASS,2026-12-15 01:39:41.208032+00
-Completeness,Row count raw vs core: observations,818048,818048,PASS,2026-12-15 01:39:41.208032+00
-Completeness,Row count raw vs core: immunizations,16303,16303,PASS,2026-12-15 01:39:41.208032+00
-Completeness,Row count raw vs core: claims,118121,118121,PASS,2026-12-15 01:39:41.208032+00
-Completeness,Row count raw vs core: claims_transactions,1210915,1210915,PASS,2026-12-15 01:39:41.208032+00
-Uniqueness,Duplicate encounter IDs in source,0,0,PASS,2026-12-15 01:39:41.623685+00
-Uniqueness,Duplicate claim IDs in source,0,0,PASS,2026-12-15 01:39:41.623685+00
-Uniqueness,"Exact duplicate condition rows (same patient, encounter, code, date)",0,0,PASS,2026-12-15 01:39:41.623685+00
-Referential integrity,Encounters with no matching patient,0,0,PASS,2026-12-15 01:39:41.772149+00
-Referential integrity,Encounters with no claim,0,0,PASS,2026-12-15 01:39:41.772149+00
-Referential integrity,Claims with no CHARGE line,0,0,PASS,2026-12-15 01:39:41.772149+00
-Validity,Encounters that end before they start,0,0,PASS,2026-12-15 01:39:41.965925+00
-Validity,Encounters after the data extract date,0,0,PASS,2026-12-15 01:39:41.965925+00
-Validity,Clinical encounters after the patient's death date,0,0,PASS,2026-12-15 01:39:41.965925+00
-Validity,Payer paid more than the encounter cost,0,0,PASS,2026-12-15 01:39:41.965925+00
-Validity,Observations flagged numeric but not parseable,0,0,PASS,2026-12-15 01:39:41.965925+00
-Reconciliation,Encounters whose cost matches their visit-claim charges (to the cent),63542,63542,PASS,2026-12-15 01:39:42.079934+00
-Reconciliation,Encounters with exactly one visit claim,63542,63542,PASS,2026-12-15 01:39:42.079934+00
-Reconciliation,Claims where line charges = line payments,118121,118121,PASS,2026-12-15 01:39:42.922048+00
-Reconciliation,Claim headers showing a balance the line ledger does not,,114,INFO,2026-12-15 01:39:42.922048+00
-Consistency,Coverage periods that overlap the previous period,0,0,PASS,2026-12-15 01:39:43.83153+00
-Profile,Claims still open (status BILLED),,114,INFO,2026-12-15 01:39:43.847918+00
-Profile,Death certification visits dated after death,,107,INFO,2026-12-15 01:39:43.847918+00
-Profile,Encounters with no reason code (%),,37.2,INFO,2026-12-15 01:39:43.847918+00
+Completeness,Row count raw vs core: claims,118121,118121,PASS,2026-12-15 02:01:36.993258+00
+Completeness,Row count raw vs core: claims_transactions,1210915,1210915,PASS,2026-12-15 02:01:36.993258+00
+Completeness,Row count raw vs core: conditions,39830,39830,PASS,2026-12-15 02:01:36.993258+00
+Completeness,Row count raw vs core: encounters,63542,63542,PASS,2026-12-15 02:01:36.993258+00
+Completeness,Row count raw vs core: immunizations,16303,16303,PASS,2026-12-15 02:01:36.993258+00
+Completeness,Row count raw vs core: medications,54579,54579,PASS,2026-12-15 02:01:36.993258+00
+Completeness,Row count raw vs core: observations,818048,818048,PASS,2026-12-15 02:01:36.993258+00
+Completeness,Row count raw vs core: organizations,1352,1352,PASS,2026-12-15 02:01:36.993258+00
+Completeness,Row count raw vs core: patients,1117,1117,PASS,2026-12-15 02:01:36.993258+00
+Completeness,Row count raw vs core: payer_transitions,46486,46486,PASS,2026-12-15 02:01:36.993258+00
+Completeness,Row count raw vs core: payers,10,10,PASS,2026-12-15 02:01:36.993258+00
+Completeness,Row count raw vs core: procedures,179416,179416,PASS,2026-12-15 02:01:36.993258+00
+Completeness,Row count raw vs core: providers,1352,1352,PASS,2026-12-15 02:01:36.993258+00
+Consistency,Coverage periods that overlap the previous period,0,0,PASS,2026-12-15 02:01:39.731815+00
+Profile,Claims still open (status BILLED),,114,INFO,2026-12-15 02:01:39.748178+00
+Profile,Death certification visits dated after death,,107,INFO,2026-12-15 02:01:39.748178+00
+Profile,Encounters with no reason code (%),,37.2,INFO,2026-12-15 02:01:39.748178+00
+Reconciliation,Claim headers showing a balance the line ledger does not,,114,INFO,2026-12-15 02:01:38.80379+00
+Reconciliation,Claims where line charges = line payments,118121,118121,PASS,2026-12-15 02:01:38.80379+00
+Reconciliation,Encounters whose cost matches their visit-claim charges (to the cent),63542,63542,PASS,2026-12-15 02:01:37.913604+00
+Reconciliation,Encounters with exactly one visit claim,63542,63542,PASS,2026-12-15 02:01:37.913604+00
+Referential integrity,Claims with no CHARGE line,0,0,PASS,2026-12-15 02:01:37.575612+00
+Referential integrity,Encounters with no claim,0,0,PASS,2026-12-15 02:01:37.575612+00
+Referential integrity,Encounters with no matching patient,0,0,PASS,2026-12-15 02:01:37.575612+00
+Uniqueness,Duplicate claim IDs in source,0,0,PASS,2026-12-15 02:01:37.441998+00
+Uniqueness,Duplicate encounter IDs in source,0,0,PASS,2026-12-15 02:01:37.441998+00
+Uniqueness,"Exact duplicate condition rows (same patient, encounter, code, date)",0,0,PASS,2026-12-15 02:01:37.441998+00
+Validity,Clinical encounters after the patient's death date,0,0,PASS,2026-12-15 02:01:37.793016+00
+Validity,Encounters after the data extract date,0,0,PASS,2026-12-15 02:01:37.793016+00
+Validity,Encounters that end before they start,0,0,PASS,2026-12-15 02:01:37.793016+00
+Validity,Observations flagged numeric but not parseable,0,0,PASS,2026-12-15 02:01:37.793016+00
+Validity,Payer paid more than the encounter cost,0,0,PASS,2026-12-15 02:01:37.793016+00

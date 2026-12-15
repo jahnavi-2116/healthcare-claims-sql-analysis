@@ -268,6 +268,7 @@ Reporting views (star schema) that Power BI reads.
 | Column | Type | Description |
 |---|---|---|
 | `patient_id` | uuid | Patient key (UUID) |
+| `measure_age_band` | text | Age band for the measure (18-44, 45-64, 65-75), age at the end of the measurement year |
 | `last_a1c_date` | date | Date of latest HbA1c |
 | `last_a1c` | numeric | Latest HbA1c result (%) |
 | `is_tested` | integer | 1 if HbA1c was tested in the measurement year |
@@ -287,7 +288,7 @@ Reporting views (star schema) that Power BI reads.
 | `total_cost` | numeric | Total cost (all fills) |
 | `payer_paid` | numeric | Amount the payer paid |
 | `patient_paid` | numeric | Total cost minus payer paid |
-| `duration_hours` | numeric | Visit length in hours |
+| `duration_hours` | numeric | Visit length in hours (2 decimals) |
 
 ### `mart.fact_member_month`
 

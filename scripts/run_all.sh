@@ -40,7 +40,8 @@ done
 mkdir -p dashboard/data
 for v in dim_date dim_patient dim_payer fact_encounter fact_prescription \
          fact_readmission fact_member_month fact_diabetes_measure dq_summary; do
-  psql -q -d "$DB" --csv -c "SELECT * FROM mart.$v" > "dashboard/data/$v.csv"
+  # ORDER BY keeps the files stable between runs, so git diffs show real changes only
+  psql -q -d "$DB" --csv -c "SELECT * FROM mart.$v ORDER BY 1, 2" > "dashboard/data/$v.csv"
 done
 
 echo "Done. Results are in results/ and dashboard/data/."

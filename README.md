@@ -1,10 +1,12 @@
 # Healthcare Claims & Utilization Analysis in SQL
 
-**PostgreSQL · SQL (CTEs, window functions, gaps-and-islands) · Data quality & reconciliation · HEDIS-style measures · Power BI**
+**PostgreSQL · SQL (CTEs, window functions, gaps-and-islands) · Data quality & reconciliation · HEDIS-style measures · Interactive dashboard · Power BI**
 
 An end-to-end analytics project on a 13-table synthetic claims database: 1,117 Michigan patients, 63,542 visits and 1.2 million claim lines. The project builds a layered PostgreSQL warehouse (raw → typed core → reporting mart), runs 28 automated data quality and reconciliation checks, and answers 10 business questions a health plan or hospital analytics team would ask: utilization trends, 30-day readmissions, cost drivers, payer coverage, high-cost patients, a diabetes care gap, case-mix adjusted facility benchmarking and PMPM.
 
 > All data is synthetic, generated with [Synthea](https://github.com/synthetichealth/synthea). No real patients, no PHI.
+
+![Dashboard overview](docs/dashboard/1_overview.png)
 
 ---
 
@@ -84,9 +86,21 @@ Source issues found and how they were handled:
 - **114 open claims show a header balance that the line ledger doesn't.** The lines are paid in full. This is reported, not "fixed", and the analysis uses line-level amounts.
 - **107 "Death Certification" visits are dated 1–14 days after death.** That's expected paperwork, so the validity check covers clinical visits only, and there are none after death.
 
-## Power BI dashboard
+## Dashboard
 
-The reporting views are ready for Power BI: [`dashboard/POWER_BI_SPEC.md`](dashboard/POWER_BI_SPEC.md) has the star-schema relationships, 25 DAX measures (readmission rate, PMPM, coverage %, rolling averages, A1c testing rate), a five-page layout and the totals each card should show, so the report can be checked against the SQL. The views are also exported to [`dashboard/data/`](dashboard/data/) as CSVs, so the dashboard can be built without installing PostgreSQL.
+The reporting views feed a six-page dashboard: **Overview, Cost drivers, Readmissions, Payers & PMPM, Diabetes care gap and Data quality**, with year, payer-type and age-band filters on every page.
+
+**Interactive web dashboard (finished).** [`dashboard/web/index.html`](dashboard/web/index.html) is one self-contained file: download it and open it in any browser, no install or internet needed. Charts show details on hover, most pages add a detail table (top visit reasons, PMPM by payer and year, the diabetes outreach list, every data quality check), and it follows light or dark mode. Every number is computed in the browser from the mart extracts, and [`scripts/verify_dashboard.js`](scripts/verify_dashboard.js) runs the same code against the SQL results in `results/`: **216 of 216 checks match**, for the totals and the payer, year, age-band and reason breakdowns.
+
+**Power BI kit.** [`dashboard/powerbi/`](dashboard/powerbi/) rebuilds the same report in Power BI Desktop from the CSVs in [`dashboard/data/`](dashboard/data/), no PostgreSQL needed: a matching theme, all 31 DAX measures added in one step, typed Power Query loads, and a [page-by-page build guide](dashboard/powerbi/BUILD_GUIDE.md) that ends with the numbers each card must show. The design spec is in [`dashboard/POWER_BI_SPEC.md`](dashboard/POWER_BI_SPEC.md).
+
+| Cost drivers | Readmissions |
+|---|---|
+| ![Cost drivers page](docs/dashboard/2_cost_drivers.png) | ![Readmissions page](docs/dashboard/3_readmissions.png) |
+| **Payers & PMPM** | **Diabetes care gap** |
+| ![Payers and PMPM page](docs/dashboard/4_payers_pmpm.png) | ![Diabetes care gap page](docs/dashboard/5_diabetes.png) |
+
+The preview images are drawn by [`scripts/render_dashboard_previews.py`](scripts/render_dashboard_previews.py) from the dashboard's own data and chart code, with no filters set.
 
 ## Run it yourself
 
@@ -103,6 +117,15 @@ cd healthcare-claims-sql-analysis
 # 3. Optional: redraw the charts
 pip install pandas matplotlib
 python scripts/make_charts.py
+
+# 4. Optional: rebuild the web dashboard and check it against the SQL results (needs Node 18+)
+pip install plotly
+python scripts/build_dashboard.py
+node scripts/verify_dashboard.js
+
+# 5. Optional: redraw the dashboard preview images
+pip install kaleido==0.2.1 pillow
+python scripts/render_dashboard_previews.py
 ```
 
 ## Repository layout
@@ -118,9 +141,14 @@ python scripts/make_charts.py
 │   ├── 03_analysis/                 Q2–Q10, one file per question
 │   └── 04_views.sql                 mart star schema for BI
 ├── results/                         CSV output of every query
-├── dashboard/                       Power BI spec + CSV extracts of the mart views
-├── docs/                            ERD, data dictionary, charts
-├── scripts/                         run_all.sh, make_charts.py
+├── dashboard/
+│   ├── data/                        CSV extracts of the nine mart views
+│   ├── web/                         interactive dashboard (index.html) and its source
+│   ├── powerbi/                     theme, DAX measures, load queries, build guide
+│   └── POWER_BI_SPEC.md             report design spec
+├── docs/                            ERD, data dictionary, charts, dashboard previews
+├── scripts/                         run_all.sh, make_charts.py, dashboard build,
+│                                    check and preview scripts
 └── data/README.md                   how to generate the data
 ```
 

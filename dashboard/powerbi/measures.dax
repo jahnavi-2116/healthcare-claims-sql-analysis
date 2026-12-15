@@ -1,0 +1,128 @@
+// All 31 report measures, ready to add in one step.
+//
+// How to use (Power BI Desktop, any 2024+ version):
+//   1. Create an empty table named _Measures: Home > Enter data > name it _Measures > Load.
+//   2. Open DAX query view (left rail), paste this whole file into a new query tab.
+//   3. Click "Update model: Add 31 new measures" above DEFINE, then Run to see the check row.
+//   4. Compare the check row with the "Check the numbers" table in BUILD_GUIDE.md.
+//   5. Delete the placeholder column "Column1" from _Measures; it becomes a measures table.
+//
+// Every measure mirrors a SQL file, named in its section comment.
+// Formats are set afterwards (Measure tools > Format); BUILD_GUIDE.md lists them.
+
+DEFINE
+    // ---- Volume ----------------------------------------------------------------
+    MEASURE '_Measures'[Visits] =
+        COUNTROWS ( fact_encounter )
+    MEASURE '_Measures'[Patients Seen] =
+        DISTINCTCOUNT ( fact_encounter[patient_id] )
+    // Patients with any visit or prescription cost; the "patients" column of q05
+    MEASURE '_Measures'[Patients With Cost] =
+        COUNTROWS (
+            DISTINCT (
+                UNION ( VALUES ( fact_encounter[patient_id] ), VALUES ( fact_prescription[patient_id] ) )
+            )
+        )
+
+    // ---- Cost: visits + prescriptions (q05_cost_by_payer.sql) --------------------
+    MEASURE '_Measures'[Visit Cost] =
+        SUM ( fact_encounter[total_cost] )
+    MEASURE '_Measures'[Rx Cost] =
+        SUM ( fact_prescription[total_cost] )
+    MEASURE '_Measures'[Total Cost] =
+        [Visit Cost] + [Rx Cost]
+    MEASURE '_Measures'[Total Payer Paid] =
+        SUM ( fact_encounter[payer_paid] ) + SUM ( fact_prescription[payer_paid] )
+    MEASURE '_Measures'[Total Patient Paid] =
+        [Total Cost] - [Total Payer Paid]
+    MEASURE '_Measures'[Coverage %] =
+        DIVIDE ( [Total Payer Paid], [Total Cost] )
+    MEASURE '_Measures'[Cost per Visit] =
+        DIVIDE ( [Visit Cost], [Visits] )
+    MEASURE '_Measures'[Out of Pocket per Patient] =
+        DIVIDE ( [Total Patient Paid], [Patients With Cost] )
+
+    // ---- Cost drivers Pareto (q06_cost_drivers_pareto.sql) ------------------------
+    MEASURE '_Measures'[Visit Cost % of Total] =
+        DIVIDE ( [Visit Cost], CALCULATE ( [Visit Cost], REMOVEFILTERS ( fact_encounter[reason] ) ) )
+    MEASURE '_Measures'[Cumulative Visit Cost %] =
+        VAR CurrentCost = [Visit Cost]
+        VAR Reasons =
+            ADDCOLUMNS ( ALL ( fact_encounter[reason] ), "@cost", [Visit Cost] )
+        RETURN
+            DIVIDE ( SUMX ( FILTER ( Reasons, [@cost] >= CurrentCost ), [@cost] ), SUMX ( Reasons, [@cost] ) )
+    // 1 for the reasons that together make up the first 80% of visit cost
+    MEASURE '_Measures'[In Top 80%] =
+        IF ( [Cumulative Visit Cost %] - [Visit Cost % of Total] < 0.8, 1, 0 )
+
+    // ---- Trend (q03_utilization_trend.sql) ---------------------------------------
+    MEASURE '_Measures'[Visits Prior Month] =
+        CALCULATE ( [Visits], DATEADD ( dim_date[date], -1, MONTH ) )
+    MEASURE '_Measures'[Visits MoM %] =
+        DIVIDE ( [Visits] - [Visits Prior Month], [Visits Prior Month] )
+    // Average of the months that have data, so the first months match q03
+    MEASURE '_Measures'[Visits 3M Rolling Avg] =
+        AVERAGEX (
+            CALCULATETABLE (
+                VALUES ( dim_date[month] ),
+                DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH )
+            ),
+            [Visits]
+        )
+
+    // ---- Readmissions (q04_readmissions_30day.sql) --------------------------------
+    MEASURE '_Measures'[Index Episodes] =
+        COUNTROWS ( fact_readmission )
+    MEASURE '_Measures'[Readmissions 30d] =
+        SUM ( fact_readmission[is_readmitted_30d] )
+    MEASURE '_Measures'[Readmission Rate 30d] =
+        DIVIDE ( [Readmissions 30d], [Index Episodes] )
+
+    // ---- PMPM (q10_pmpm_by_payer.sql) ---------------------------------------------
+    MEASURE '_Measures'[Member Months] =
+        COUNTROWS ( fact_member_month )
+    MEASURE '_Measures'[Paid PMPM] =
+        DIVIDE ( [Total Payer Paid], [Member Months] )
+    MEASURE '_Measures'[Cost PMPM] =
+        DIVIDE ( [Total Cost], [Member Months] )
+
+    // ---- Diabetes HbA1c measure (q08_diabetes_a1c_care_gap.sql) -------------------
+    MEASURE '_Measures'[Diabetic Patients] =
+        COUNTROWS ( fact_diabetes_measure )
+    MEASURE '_Measures'[A1c Tested] =
+        SUM ( fact_diabetes_measure[is_tested] )
+    MEASURE '_Measures'[A1c Testing Rate] =
+        DIVIDE ( [A1c Tested], [Diabetic Patients] )
+    MEASURE '_Measures'[A1c Care Gap Patients] =
+        [Diabetic Patients] - [A1c Tested]
+    MEASURE '_Measures'[A1c Control Rate] =
+        DIVIDE ( SUM ( fact_diabetes_measure[is_controlled] ), [A1c Tested] )
+
+    // ---- Data quality (sql/03_data_quality.sql, results/q01_data_quality.csv) -----
+    MEASURE '_Measures'[DQ Checks Passed] =
+        CALCULATE ( COUNTROWS ( dq_summary ), dq_summary[status] = "PASS" ) + 0
+    MEASURE '_Measures'[DQ Checks Failed] =
+        CALCULATE ( COUNTROWS ( dq_summary ), dq_summary[status] = "FAIL" ) + 0
+    MEASURE '_Measures'[DQ Checks Info] =
+        CALCULATE ( COUNTROWS ( dq_summary ), dq_summary[status] = "INFO" ) + 0
+
+// Check row: with no filters, these should equal the "Expected" column in BUILD_GUIDE.md.
+EVALUATE
+ROW (
+    "Visits", [Visits],
+    "Patients Seen", [Patients Seen],
+    "Visit Cost", [Visit Cost],
+    "Rx Cost", [Rx Cost],
+    "Total Cost", [Total Cost],
+    "Coverage %", [Coverage %],
+    "Out of Pocket per Patient", [Out of Pocket per Patient],
+    "Index Episodes", [Index Episodes],
+    "Readmissions 30d", [Readmissions 30d],
+    "Readmission Rate 30d", [Readmission Rate 30d],
+    "Member Months", [Member Months],
+    "Diabetic Patients", [Diabetic Patients],
+    "A1c Tested", [A1c Tested],
+    "A1c Control Rate", [A1c Control Rate],
+    "DQ Checks Passed", [DQ Checks Passed],
+    "DQ Checks Failed", [DQ Checks Failed]
+)

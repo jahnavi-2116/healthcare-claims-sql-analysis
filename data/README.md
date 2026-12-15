@@ -1,6 +1,6 @@
 # Data
 
-The raw CSVs are **not committed** (about 900 MB). Generate them yourself in a minute or two. The seed and dates are fixed, so every result reproduces exactly. (I checked by generating the data twice and diffing all the query outputs. Row order and claim-line IDs vary between runs, but no result changes.)
+The raw CSVs are **not committed** (about 850 MB). Generate them yourself in a minute or two. The seed and dates are fixed, so every result reproduces exactly. (This was checked by generating the data twice from scratch and diffing every query output. Row order and generated row IDs vary between runs, but no result changes.)
 
 ## What the data is
 
@@ -36,7 +36,7 @@ mkdir -p data/raw && cp output/csv/*.csv data/raw/
 | `-e 20261201` | simulation end date, so re-running later gives the same data |
 | `Michigan` | where the patients live |
 
-Built with Synthea build `0857400` (Nov 25, 2026). A newer Synthea build can produce different numbers from the same seed.
+Built with Synthea build `0857400` (the `version.txt` inside the jar). A newer Synthea build can produce different numbers from the same seed.
 
 ## What you get
 

@@ -1,11 +1,11 @@
 -- 02_core_schema.sql
--- Core (analytics) layer: typed, de-identified tables.
+-- Core (analytics) layer: typed tables with direct identifiers removed.
 --
 -- Design notes
 -- * Direct identifiers in the source (name, SSN, driver's licence, passport,
---   street address, phone) are NOT carried into core. The data is synthetic,
---   but the pipeline is built the way it would be for real PHI under HIPAA's
---   minimum-necessary standard.
+--   street address, birthplace, map coordinates) are NOT carried into core.
+--   The data is synthetic, but the pipeline follows HIPAA's minimum-necessary
+--   idea. Dates and ZIP codes are kept because the analysis needs them.
 -- * Primary keys are declared here. Foreign keys and secondary indexes are
 --   added in 02c_constraints_indexes.sql AFTER the bulk load, which is much
 --   faster than checking every row against an index during the insert.

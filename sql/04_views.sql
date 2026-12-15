@@ -20,7 +20,7 @@ SELECT d::date                               AS date,
 FROM ref.study_period sp,
      generate_series(sp.start_date, sp.end_date, INTERVAL '1 day') AS d;
 
--- Patient dimension (de-identified) with age band at the end of the window
+-- Patient dimension (demographics, age band, county; no identifiers) with age band at the end of the window
 CREATE VIEW mart.dim_patient AS
 SELECT p.patient_id,
        p.gender,

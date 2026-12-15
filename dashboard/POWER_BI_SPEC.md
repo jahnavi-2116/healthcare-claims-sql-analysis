@@ -13,7 +13,7 @@ This is the blueprint for `healthcare_claims.pbix`. Everything the report needs 
 | Table | Grain | Key |
 |---|---|---|
 | `dim_date` | one row per day, Dec 1 2023 to Nov 30 2026 | `date` |
-| `dim_patient` | one row per patient (de-identified) | `patient_id` |
+| `dim_patient` | one row per patient (demographics, age band, county; no identifiers) | `patient_id` |
 | `dim_payer` | one row per payer | `payer_id` |
 | `fact_encounter` | one row per visit | `encounter_id` |
 | `fact_prescription` | one row per prescription | `medication_id` |
@@ -55,9 +55,13 @@ Visits Prior Month =
     CALCULATE ( [Visits], DATEADD ( dim_date[date], -1, MONTH ) )
 Visits MoM % = DIVIDE ( [Visits] - [Visits Prior Month], [Visits Prior Month] )
 Visits 3M Rolling Avg =
-    DIVIDE (
-        CALCULATE ( [Visits], DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH ) ),
-        3
+    -- average of the months that have data, so the first months match q03
+    AVERAGEX (
+        CALCULATETABLE (
+            VALUES ( dim_date[month] ),
+            DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH )
+        ),
+        [Visits]
     )
 
 -- Readmissions (logic matches sql/03_analysis/q04_readmissions_30day.sql)

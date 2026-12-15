@@ -4,7 +4,7 @@ Generated from the live database (`information_schema.columns`), with a plain-En
 
 ## Schema `core`
 
-Cleaned, typed and de-identified tables loaded from the Synthea CSVs. Names, SSNs, licence and passport numbers, street addresses and phone numbers are dropped on the way in.
+Cleaned, typed tables loaded from the Synthea CSVs. Direct identifiers (names, SSNs, licence and passport numbers, street addresses, birthplace and map coordinates) are dropped on the way in. Dates and ZIP codes are kept for the analysis.
 
 ### `core.claims`
 

@@ -2,7 +2,7 @@
 
 **PostgreSQL · SQL (CTEs, window functions, gaps-and-islands) · Data quality & reconciliation · HEDIS-style measures · Power BI**
 
-An end-to-end analytics project on a 13-table synthetic claims database: 1,117 Michigan patients, 63,542 visits and 1.2 million claim lines. I built a layered PostgreSQL warehouse (raw → typed core → reporting mart), wrote 28 automated data quality and reconciliation checks, and answered 10 business questions a health plan or hospital analytics team would ask: utilization trends, 30-day readmissions, cost drivers, payer coverage, high-cost patients, a diabetes care gap, case-mix adjusted facility benchmarking and PMPM.
+An end-to-end analytics project on a 13-table synthetic claims database: 1,117 Michigan patients, 63,542 visits and 1.2 million claim lines. The project builds a layered PostgreSQL warehouse (raw → typed core → reporting mart), runs 28 automated data quality and reconciliation checks, and answers 10 business questions a health plan or hospital analytics team would ask: utilization trends, 30-day readmissions, cost drivers, payer coverage, high-cost patients, a diabetes care gap, case-mix adjusted facility benchmarking and PMPM.
 
 > All data is synthetic, generated with [Synthea](https://github.com/synthetichealth/synthea). No real patients, no PHI.
 
@@ -13,9 +13,9 @@ An end-to-end analytics project on a 13-table synthetic claims database: 1,117 M
 Study window: **Dec 1, 2023 – Nov 30, 2026** (36 months). 14,452 visits, $54.2M in visit and prescription costs.
 
 1. **The data reconciles to the cent.** All 28 automated checks pass. Every one of the 63,542 visits matches its claim lines exactly once prescription claims (billed separately) are separated out. Three source issues turned up and are documented instead of hidden (see [Data quality](#data-quality)).
-2. **30-day readmission rate: 10.3%** (16 of 155 hospital episodes). Counting each stay separately would report **19.2%**, because same-day transfers and staged procedures look like readmissions. Linking them into episodes, as CMS does, nearly halves the rate.
+2. **30-day readmission rate: 10.3%** (16 of 155 hospital episodes). Counting each stay separately would report **19.2%**, because a transfer or a follow-on stay that starts within a day of discharge looks like a readmission. Linking those into one episode, as CMS does for transfers, nearly halves the rate. The 16 readmissions come from just 6 patients, and 11 of them from two lung cancer patients with repeat admissions, so the rate is driven by a few people.
 3. **Seven visit reasons drive 80% of visit cost.** Pregnancy care alone is 33.8%, and routine/preventive visits are 12.1%.
-4. **The top 5% of patients (51 people) account for 35.2% of all cost**, averaging $374K each against $36K for everyone else. Diabetic kidney disease and CKD stage 3 are 3 to 5 times more common in this group, which points to kidney care as the place to focus care management.
+4. **The top 5% of patients (51 people) account for 35.2% of all cost**, averaging $374K each against $36K for everyone else. Diabetic kidney disease and CKD stage 3 are 3 to 5 times more common in this group (5 to 10 patients each, so directional), which points to kidney care as a place to focus care management.
 5. **Uninsured patients paid $38,970 each out of pocket** over three years, against $1,256 for Medicaid members. Payers covered 74.8% of total cost overall.
 6. **Diabetes care gap: 24 of 94 diabetic adults (25.5%) had no HbA1c test in the last 12 months.** Ages 45–64 are the biggest group to reach (17 patients, 72.6% tested).
 7. **Facility cost efficiency varies about 1.8×.** After adjusting for each facility's mix of visit types, observed-to-expected cost ranges from 0.70 to 1.26 across the 32 facilities with 100+ visits.
@@ -54,13 +54,13 @@ Every query opens with a comment block giving the business question, the method 
 ## How it's built
 
 ```
-CSV files ──► raw (all TEXT) ──► core (typed, keyed, de-identified) ──► mart (star schema views) ──► Power BI
+CSV files ──► raw (all TEXT) ──► core (typed, keyed, identifiers removed) ──► mart (star schema views) ──► Power BI
                                         │
                                         └──► dq.check_results (28 checks, PASS/FAIL logged)
 ```
 
 - **raw:** each CSV lands as-is, every column `TEXT`, so a bad value can never stop the load. The same pattern is used in enterprise migrations.
-- **core:** 13 typed tables with primary keys, 27 foreign keys, `CHECK` constraints and 18 indexes. Money is `NUMERIC(14,2)`, never float. Names, SSNs, licence and passport numbers, street addresses and phone numbers are dropped on the way in (HIPAA minimum-necessary, even though the data is synthetic).
+- **core:** 13 typed tables with primary keys, 27 foreign keys, `CHECK` constraints and 18 indexes. Money is `NUMERIC(14,2)`, never float. Direct identifiers (names, SSNs, licence and passport numbers, street addresses, birthplace and map coordinates) are dropped on the way in, following HIPAA's minimum-necessary idea even though the data is synthetic. Dates and ZIP codes stay because the analysis needs them, so core is not fully de-identified under HIPAA Safe Harbor. The reporting views carry only demographics (gender, race, ethnicity), age, age band and county.
 - **ref:** a one-row `study_period` table that every query reads, so the analysis window changes in one place, and clinical **value sets** (SNOMED CT diabetes codes, LOINC HbA1c) defined the way HEDIS specifies measures.
 - **mart:** dimension and fact views that Power BI reads, so the business logic stays in version-controlled SQL instead of being rebuilt inside the report.
 
@@ -76,7 +76,7 @@ Diagram: [docs/erd.md](docs/erd.md) · Column definitions: [docs/data_dictionary
 | Uniqueness | Duplicate visit and claim IDs, duplicate diagnosis rows |
 | Referential integrity | Orphan visits, visits with no claim, claims with no charge line |
 | Validity | Visits ending before they start, after the extract date, or after death; payer paying more than cost |
-| Reconciliation | Visit cost = visit-claim charges (63,542 of 63,542); claim charges = payments (118,121 of 118,121) |
+| Reconciliation | Visit cost = visit-claim charges (63,542 of 63,542); claim line charges = line payments (118,121 of 118,121) |
 | Consistency | Overlapping insurance coverage periods |
 
 Source issues found and how they were handled:
@@ -127,7 +127,7 @@ python scripts/make_charts.py
 ## Limitations
 
 - **Synthetic data.** The rates show the method, not real-world benchmarks. For example, Synthea treats nearly every diabetic patient to target, so HbA1c *control* (98.6%) is unrealistically high, and the testing gap is the more useful result.
-- **Small inpatient volume** (155 index episodes over three years), so readmission rates by reason are only shown for groups of 5 or more and should be read as directional.
+- **Small inpatient volume** (155 index episodes over three years, 16 readmissions from 6 patients), so readmission rates by year and by reason swing widely (2026 has none) and should be read as directional. Groups under 5 episodes are hidden.
 - **Simplified measures.** The readmission and diabetes measures follow the logic of CMS HRRP and HEDIS but leave out their full exclusion lists (planned readmissions, hospice, frailty and so on).
 - **Real names, simulated costs.** Synthea places patients at real Michigan facilities and uses real insurer names, but every cost and coverage level is simulated. Facility names are masked in Q9 for that reason.
 

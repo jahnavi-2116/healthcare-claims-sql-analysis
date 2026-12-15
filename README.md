@@ -1,0 +1,136 @@
+# Healthcare Claims & Utilization Analysis in SQL
+
+**PostgreSQL · SQL (CTEs, window functions, gaps-and-islands) · Data quality & reconciliation · HEDIS-style measures · Power BI**
+
+An end-to-end analytics project on a 13-table synthetic claims database: 1,117 Michigan patients, 63,542 visits and 1.2 million claim lines. I built a layered PostgreSQL warehouse (raw → typed core → reporting mart), wrote 28 automated data quality and reconciliation checks, and answered 10 business questions a health plan or hospital analytics team would ask: utilization trends, 30-day readmissions, cost drivers, payer coverage, high-cost patients, a diabetes care gap, case-mix adjusted facility benchmarking and PMPM.
+
+> All data is synthetic, generated with [Synthea](https://github.com/synthetichealth/synthea). No real patients, no PHI.
+
+---
+
+## Key findings
+
+Study window: **Dec 1, 2023 – Nov 30, 2026** (36 months). 14,452 visits, $54.2M in visit and prescription costs.
+
+1. **The data reconciles to the cent.** All 28 automated checks pass. Every one of the 63,542 visits matches its claim lines exactly once prescription claims (billed separately) are separated out. Three source issues turned up and are documented instead of hidden (see [Data quality](#data-quality)).
+2. **30-day readmission rate: 10.3%** (16 of 155 hospital episodes). Counting each stay separately would report **19.2%**, because same-day transfers and staged procedures look like readmissions. Linking them into episodes, as CMS does, nearly halves the rate.
+3. **Seven visit reasons drive 80% of visit cost.** Pregnancy care alone is 33.8%, and routine/preventive visits are 12.1%.
+4. **The top 5% of patients (51 people) account for 35.2% of all cost**, averaging $374K each against $36K for everyone else. Diabetic kidney disease and CKD stage 3 are 3 to 5 times more common in this group, which points to kidney care as the place to focus care management.
+5. **Uninsured patients paid $38,970 each out of pocket** over three years, against $1,256 for Medicaid members. Payers covered 74.8% of total cost overall.
+6. **Diabetes care gap: 24 of 94 diabetic adults (25.5%) had no HbA1c test in the last 12 months.** Ages 45–64 are the biggest group to reach (17 patients, 72.6% tested).
+7. **Facility cost efficiency varies about 1.8×.** After adjusting for each facility's mix of visit types, observed-to-expected cost ranges from 0.70 to 1.26 across the 32 facilities with 100+ visits.
+8. **Payer-paid PMPM in 2025 ranged from $488 to $2,312.** Dual-eligible (Medicare + Medicaid) members cost the most per month.
+
+<p>
+<img src="docs/charts/readmission_method.png" width="49%" alt="Readmission rate: 19.2% counting each stay separately vs 10.3% with transfers linked">
+<img src="docs/charts/cost_pareto.png" width="49%" alt="Pareto of visit cost by reason: seven reasons reach 80%">
+</p>
+<p>
+<img src="docs/charts/utilization_trend.png" width="49%" alt="Monthly visits by care setting, 3-month rolling average">
+<img src="docs/charts/pmpm_by_payer.png" width="49%" alt="Payer-paid PMPM by payer, 2025">
+</p>
+
+---
+
+## Business questions
+
+| # | Question | SQL | Techniques |
+|---|---|---|---|
+| 1 | Can we trust the data? (completeness, keys, validity, financial reconciliation) | [03_data_quality.sql](sql/03_data_quality.sql) | anti-joins, `COUNT(*) FILTER`, CTE chains, `LAG()` overlap check, results logged to a table |
+| 2 | Who are our patients? | [q02](sql/03_analysis/q02_population_profile.sql) | `LATERAL` join, `AGE()`, `CASE` banding, `ROLLUP`, `MODE() WITHIN GROUP` |
+| 3 | How is utilization changing month to month? | [q03](sql/03_analysis/q03_utilization_trend.sql) | `generate_series` calendar spine, `LAG()`, rolling average with a `ROWS` frame |
+| 4 | How often are patients readmitted within 30 days, and after what? | [q04](sql/03_analysis/q04_readmissions_30day.sql), [q04b](sql/03_analysis/q04b_readmissions_method_check.sql) | gaps-and-islands episode linking, `LEAD()`, interval math, `GROUPING SETS` |
+| 5 | What does care cost, and how much does each payer cover? | [q05](sql/03_analysis/q05_cost_by_payer.sql) | `UNION ALL` of fact sources, `ROLLUP`, `NULLIF`, `RANK()` |
+| 6 | Which conditions drive most of the spending? | [q06](sql/03_analysis/q06_cost_drivers_pareto.sql) | Pareto with running `SUM() OVER`, `DENSE_RANK()` |
+| 7 | Who are the highest-cost patients, and what do they share? | [q07](sql/03_analysis/q07_high_utilizers.sql) | `NTILE(20)`, conditional aggregation, prevalence lift |
+| 8 | Are diabetic patients getting HbA1c tests (HEDIS-style)? | [q08](sql/03_analysis/q08_diabetes_a1c_care_gap.sql) | SNOMED/LOINC value sets, `EXISTS`, `DISTINCT ON` for latest result |
+| 9 | Which facilities cost more than expected for their case mix? | [q09](sql/03_analysis/q09_facility_benchmarking.sql) | observed/expected ratio with `AVG() OVER (PARTITION BY ...)`, `NTILE(4)` |
+| 10 | What does each payer spend per member per month? | [q10](sql/03_analysis/q10_pmpm_by_payer.sql) | member months from date ranges × month spine, YoY with `LAG()` |
+
+Every query opens with a comment block giving the business question, the method and the techniques used. Outputs are saved in [`results/`](results/).
+
+---
+
+## How it's built
+
+```
+CSV files ──► raw (all TEXT) ──► core (typed, keyed, de-identified) ──► mart (star schema views) ──► Power BI
+                                        │
+                                        └──► dq.check_results (28 checks, PASS/FAIL logged)
+```
+
+- **raw:** each CSV lands as-is, every column `TEXT`, so a bad value can never stop the load. The same pattern is used in enterprise migrations.
+- **core:** 13 typed tables with primary keys, 27 foreign keys, `CHECK` constraints and 18 indexes. Money is `NUMERIC(14,2)`, never float. Names, SSNs, licence and passport numbers, street addresses and phone numbers are dropped on the way in (HIPAA minimum-necessary, even though the data is synthetic).
+- **ref:** a one-row `study_period` table that every query reads, so the analysis window changes in one place, and clinical **value sets** (SNOMED CT diabetes codes, LOINC HbA1c) defined the way HEDIS specifies measures.
+- **mart:** dimension and fact views that Power BI reads, so the business logic stays in version-controlled SQL instead of being rebuilt inside the report.
+
+Diagram: [docs/erd.md](docs/erd.md) · Column definitions: [docs/data_dictionary.md](docs/data_dictionary.md)
+
+## Data quality
+
+[`sql/03_data_quality.sql`](sql/03_data_quality.sql) writes each check to `dq.check_results` with expected value, actual value and status, so the audit trail can be queried and shown on the dashboard. Current result: **28 PASS, 0 FAIL, 4 informational** ([results/q01_data_quality.csv](results/q01_data_quality.csv)).
+
+| Area | What's checked |
+|---|---|
+| Completeness | Row counts raw vs core for all 13 tables |
+| Uniqueness | Duplicate visit and claim IDs, duplicate diagnosis rows |
+| Referential integrity | Orphan visits, visits with no claim, claims with no charge line |
+| Validity | Visits ending before they start, after the extract date, or after death; payer paying more than cost |
+| Reconciliation | Visit cost = visit-claim charges (63,542 of 63,542); claim charges = payments (118,121 of 118,121) |
+| Consistency | Overlapping insurance coverage periods |
+
+Source issues found and how they were handled:
+- **Prescriptions are billed on separate claims.** Matching visit cost to *all* claims on a visit fails for about 44% of visits. Separating out the prescription claims makes all 63,542 visits reconcile to the cent.
+- **114 open claims show a header balance that the line ledger doesn't.** The lines are paid in full. This is reported, not "fixed", and the analysis uses line-level amounts.
+- **107 "Death Certification" visits are dated 1–14 days after death.** That's expected paperwork, so the validity check covers clinical visits only, and there are none after death.
+
+## Power BI dashboard
+
+The reporting views are ready for Power BI: [`dashboard/POWER_BI_SPEC.md`](dashboard/POWER_BI_SPEC.md) has the star-schema relationships, 25 DAX measures (readmission rate, PMPM, coverage %, rolling averages, A1c testing rate), a five-page layout and the totals each card should show, so the report can be checked against the SQL. The views are also exported to [`dashboard/data/`](dashboard/data/) as CSVs, so the dashboard can be built without installing PostgreSQL.
+
+## Run it yourself
+
+Needs PostgreSQL 14+ (`psql`, `createdb`) and Java 17+ for Synthea.
+
+```bash
+git clone https://github.com/jahnavi-2116/healthcare-claims-sql-analysis.git
+cd healthcare-claims-sql-analysis
+
+# 1. Generate the data (about a minute): see data/README.md
+# 2. Build the database, run every check and query, export results (about 30 seconds)
+./scripts/run_all.sh healthcare
+
+# 3. Optional: redraw the charts
+pip install pandas matplotlib
+python scripts/make_charts.py
+```
+
+## Repository layout
+
+```
+├── sql/
+│   ├── 01_raw_schema.sql            landing tables (TEXT)
+│   ├── 01b_load_raw.sql             \copy the CSVs
+│   ├── 02_core_schema.sql           typed tables, reference tables, value sets
+│   ├── 02b_transform_load.sql       cast raw → core, drop identifiers
+│   ├── 02c_constraints_indexes.sql  foreign keys and indexes after the load
+│   ├── 03_data_quality.sql          Q1: 28 checks, logged to dq.check_results
+│   ├── 03_analysis/                 Q2–Q10, one file per question
+│   └── 04_views.sql                 mart star schema for BI
+├── results/                         CSV output of every query
+├── dashboard/                       Power BI spec + CSV extracts of the mart views
+├── docs/                            ERD, data dictionary, charts
+├── scripts/                         run_all.sh, make_charts.py
+└── data/README.md                   how to generate the data
+```
+
+## Limitations
+
+- **Synthetic data.** The rates show the method, not real-world benchmarks. For example, Synthea treats nearly every diabetic patient to target, so HbA1c *control* (98.6%) is unrealistically high, and the testing gap is the more useful result.
+- **Small inpatient volume** (155 index episodes over three years), so readmission rates by reason are only shown for groups of 5 or more and should be read as directional.
+- **Simplified measures.** The readmission and diabetes measures follow the logic of CMS HRRP and HEDIS but leave out their full exclusion lists (planned readmissions, hospice, frailty and so on).
+- **Real names, simulated costs.** Synthea places patients at real Michigan facilities and uses real insurer names, but every cost and coverage level is simulated. Facility names are masked in Q9 for that reason.
+
+---
+
+**Jahnavi Reddy Gujju** · M.S. Health & Bioinformatics, Grand Valley State University · [GitHub](https://github.com/jahnavi-2116)

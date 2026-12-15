@@ -1,0 +1,26 @@
+cost_rank,reason,visits,patients,cost,cost_per_visit,pct_of_cost,cumulative_pct,in_top_80pct
+1,Normal pregnancy (finding),1124,119,16022277,14255,33.8,33.8,t
+2,Routine / preventive (no reason recorded),5016,1017,5735580,1143,12.1,45.9,t
+3,Allergic disposition (finding),515,29,5363266,10414,11.3,57.2,t
+4,Patient referral for dental care (procedure),914,559,3485914,3814,7.4,64.5,t
+5,Gingivitis (disorder),781,498,3108883,3981,6.6,71.1,t
+6,Non-small cell carcinoma of lung  TNM stage 1 (disorder),37,2,2444755,66074,5.2,76.3,t
+7,Contraception care (regime/therapy),766,225,1937292,2529,4.1,80.3,t
+8,Screening for malignant neoplasm of colon (procedure),126,126,1624641,12894,3.4,83.8,f
+9,Chronic kidney disease stage 4 (disorder),1390,14,1072026,771,2.3,86.0,f
+10,Chronic obstructive bronchitis (disorder),9,5,664635,73848,1.4,87.4,f
+11,Patient transfer to skilled nursing facility (procedure),36,36,544909,15136,1.1,88.6,f
+12,Laceration - injury (disorder),48,46,488466,10176,1.0,89.6,f
+13,Dependent drug abuse (disorder),651,73,337927,519,0.7,90.3,f
+14,Pulmonary emphysema (disorder),2,1,321341,160670,0.7,91.0,f
+15,History of coronary artery bypass grafting (situation),15,6,317582,21172,0.7,91.7,f
+16,Ischemic heart disease (disorder),54,20,291218,5393,0.6,92.3,f
+17,End-stage renal disease (disorder),407,7,283895,698,0.6,92.9,f
+18,Abnormal findings diagnostic imaging heart+coronary circulat (finding),7,6,274754,39251,0.6,93.5,f
+19,Fracture of bone (disorder),47,46,232593,4949,0.5,94.0,f
+20,Chronic congestive heart failure (disorder),120,8,222171,1851,0.5,94.4,f
+21,Acute bronchitis (disorder),150,146,177039,1180,0.4,94.8,f
+22,Malignant neoplasm of breast (disorder),132,13,173528,1315,0.4,95.2,f
+23,History of aortic valve replacement (situation),6,3,169808,28301,0.4,95.5,f
+24,Polyp of colon (disorder),13,13,167050,12850,0.4,95.9,f
+25,Acute infective cystitis (disorder),38,28,163918,4314,0.3,96.2,f

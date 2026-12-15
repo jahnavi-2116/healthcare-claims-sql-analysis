@@ -1,0 +1,3 @@
+method,index_events,readmissions,readmit_rate_pct
+Stays counted separately,172,33,19.2
+Transfers linked into episodes,155,16,10.3

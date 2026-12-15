@@ -1,0 +1,14 @@
+# Raw Synthea CSVs are large and reproducible: see data/README.md
+data/raw/
+*.jar
+output/
+
+# Python
+__pycache__/
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,33 @@
+category,check_name,expected,actual,status
+Completeness,Row count raw vs core: patients,1117,1117,PASS
+Completeness,Row count raw vs core: organizations,1352,1352,PASS
+Completeness,Row count raw vs core: providers,1352,1352,PASS
+Completeness,Row count raw vs core: payers,10,10,PASS
+Completeness,Row count raw vs core: payer_transitions,46486,46486,PASS
+Completeness,Row count raw vs core: encounters,63542,63542,PASS
+Completeness,Row count raw vs core: conditions,39830,39830,PASS
+Completeness,Row count raw vs core: medications,54579,54579,PASS
+Completeness,Row count raw vs core: procedures,179416,179416,PASS
+Completeness,Row count raw vs core: observations,818048,818048,PASS
+Completeness,Row count raw vs core: immunizations,16303,16303,PASS
+Completeness,Row count raw vs core: claims,118121,118121,PASS
+Completeness,Row count raw vs core: claims_transactions,1210915,1210915,PASS
+Uniqueness,Duplicate encounter IDs in source,0,0,PASS
+Uniqueness,Duplicate claim IDs in source,0,0,PASS
+Uniqueness,"Exact duplicate condition rows (same patient, encounter, code, date)",0,0,PASS
+Referential integrity,Encounters with no matching patient,0,0,PASS
+Referential integrity,Encounters with no claim,0,0,PASS
+Referential integrity,Claims with no CHARGE line,0,0,PASS
+Validity,Encounters that end before they start,0,0,PASS
+Validity,Encounters after the data extract date,0,0,PASS
+Validity,Clinical encounters after the patient's death date,0,0,PASS
+Validity,Payer paid more than the encounter cost,0,0,PASS
+Validity,Observations flagged numeric but not parseable,0,0,PASS
+Reconciliation,Encounters whose cost matches their visit-claim charges (to the cent),63542,63542,PASS
+Reconciliation,Encounters with exactly one visit claim,63542,63542,PASS
+Reconciliation,Claims where line charges = line payments,118121,118121,PASS
+Reconciliation,Claim headers showing a balance the line ledger does not,,114,INFO
+Consistency,Coverage periods that overlap the previous period,0,0,PASS
+Profile,Claims still open (status BILLED),,114,INFO
+Profile,Death certification visits dated after death,,107,INFO
+Profile,Encounters with no reason code (%),,37.2,INFO

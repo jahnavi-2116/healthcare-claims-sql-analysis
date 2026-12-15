@@ -1,0 +1,13 @@
+breakdown,discharge_year,reason,index_episodes,transfers_linked,readmissions,readmit_rate_pct,avg_days_to_readmit,avg_episode_cost
+Overall,,,155,17,16,10.3,23.8,31013
+By year,2023,,5,0,1,20.0,28.5,51710
+By year,2024,,58,8,7,12.1,24.7,43663
+By year,2025,,58,7,8,13.8,22.4,24888
+By year,2026,,34,2,0,0.0,,16839
+By reason,,Abnormal findings diagnostic imaging heart+coronary circulat (finding),5,10,3,60.0,14.4,104120
+By reason,,Non-small cell carcinoma of lung  TNM stage 1 (disorder),38,0,11,28.9,26.9,68773
+By reason,,Chronic congestive heart failure (disorder),6,0,1,16.7,13.0,8923
+By reason,,Dependent drug abuse (disorder),53,0,1,1.9,29.0,123
+By reason,,Sterilization requested (situation),9,0,0,0.0,,7640
+By reason,,Acute non-ST segment elevation myocardial infarction (disorder),6,0,0,0.0,,23664
+By reason,,Aortic valve stenosis (disorder),6,6,0,0.0,,31535

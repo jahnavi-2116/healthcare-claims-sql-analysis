@@ -1,0 +1,7 @@
+age_band,patients,pct_of_patients,female,male,avg_age,government_plan,private_plan,uninsured,most_common_payer
+0-17,222,22.2,119,103,9.1,94,112,16,Medicaid
+18-34,227,22.7,129,98,26.1,67,140,20,Medicaid
+35-49,197,19.7,108,89,41.6,57,117,23,Medicaid
+50-64,208,20.8,113,95,56.6,85,109,14,Medicaid
+65+,146,14.6,64,82,75.8,146,0,0,Medicare
+,1000,100.0,533,467,39.0,449,478,73,Medicaid

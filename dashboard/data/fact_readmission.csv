@@ -1,0 +1,156 @@
+patient_id,admit_date,discharge_date,reason,episode_cost,is_readmitted_30d
+004d4eb9-62d0-f697-5e08-53b55312c5dd,2024-02-27,2024-02-29,Dependent drug abuse (disorder),123.06,0
+004d4eb9-62d0-f697-5e08-53b55312c5dd,2025-02-21,2025-02-23,Dependent drug abuse (disorder),123.06,0
+031827e8-97d9-c10d-a355-ed0c47735a0d,2024-01-13,2024-01-24,Abnormal findings diagnostic imaging heart+coronary circulat (finding),108990.20,1
+031827e8-97d9-c10d-a355-ed0c47735a0d,2024-02-07,2024-02-08,History of coronary artery bypass grafting (situation),2066.46,0
+06fd73b6-90ad-82cd-5b0d-d77c0787a929,2024-12-28,2024-12-29,Dependent drug abuse (disorder),123.06,0
+06fd73b6-90ad-82cd-5b0d-d77c0787a929,2025-12-14,2026-01-13,Dependent drug abuse (disorder),123.06,0
+06fd73b6-90ad-82cd-5b0d-d77c0787a929,2026-07-23,2026-07-26,Dependent drug abuse (disorder),123.06,0
+0a7a98f2-a14e-27d0-9a2f-a2ac3e0aeecb,2024-09-30,2024-10-01,Dependent drug abuse (disorder),123.06,0
+0a7a98f2-a14e-27d0-9a2f-a2ac3e0aeecb,2026-10-01,2026-10-04,Dependent drug abuse (disorder),123.06,0
+0bf4679e-a08e-8d3a-948f-522d154934f8,2025-11-13,2025-11-16,Dependent drug abuse (disorder),123.06,0
+0e5e853b-42f1-18a1-6e83-d4991b402746,2026-06-30,2026-07-02,Malignant neoplasm of breast (disorder),30144.04,0
+0eca4735-d509-e5bd-77a4-166ed45a3951,2026-05-05,2026-05-15,Neuropathy due to type 2 diabetes mellitus (disorder),15748.09,0
+109f57b8-f577-eaf5-74a9-306b4cbede0b,2024-08-01,2024-08-02,Acute ST segment elevation myocardial infarction (disorder),13769.33,0
+109f57b8-f577-eaf5-74a9-306b4cbede0b,2024-10-02,2024-10-08,Dependent drug abuse (disorder),123.06,0
+10a1efff-c182-d7c9-047b-e8cd3c1fd22f,2023-12-11,2023-12-15,Dependent drug abuse (disorder),123.06,0
+10a1efff-c182-d7c9-047b-e8cd3c1fd22f,2024-10-06,2024-10-18,Dependent drug abuse (disorder),123.06,0
+10a1efff-c182-d7c9-047b-e8cd3c1fd22f,2024-11-29,2024-12-01,Dependent drug abuse (disorder),123.06,0
+10a1efff-c182-d7c9-047b-e8cd3c1fd22f,2026-06-27,2026-06-28,Acute non-ST segment elevation myocardial infarction (disorder),16644.62,0
+14e4610a-35ea-48a4-40e2-c8d15aff2825,2026-03-30,2026-04-03,Awaiting transplantation of kidney (situation),3861.96,0
+1528cdd8-4024-f6fa-c9be-37bba7a624b0,2025-01-11,2025-01-13,Dependent drug abuse (disorder),123.06,0
+19ea7436-f8fb-ff43-003d-b326da242ad4,2024-12-16,2024-12-24,Injury of medial collateral ligament of knee (disorder),8819.45,0
+1b99fc07-862f-4813-16c1-836fd52340ad,2025-06-02,2025-06-03,Acute non-ST segment elevation myocardial infarction (disorder),25371.14,0
+1d55cf79-ba27-0220-630e-518fe7fb4740,2025-08-06,2025-08-12,Dependent drug abuse (disorder),123.06,0
+1d912a47-c8a6-520a-afff-5e4ed3247f4b,2026-05-16,2026-05-20,Chronic congestive heart failure (disorder),8281.37,0
+1e37a5e0-f44b-5c2f-bfdd-e621bffc29c3,2025-01-17,2025-01-24,Awaiting transplantation of kidney (situation),5163.18,0
+237c136f-bbb7-916a-08b2-d86863d6d2a2,2024-08-07,2024-08-08,Sterilization requested (situation),10184.99,0
+2577d408-2383-2238-3644-fcff9d996664,2026-03-19,2026-03-21,Acute non-ST segment elevation myocardial infarction (disorder),43275.86,0
+273590c2-dd13-1eea-5c3e-552fbdc72d57,2025-09-22,2025-10-01,Dependent drug abuse (disorder),123.06,0
+27d6ed58-c45d-3c71-fa75-08d14cfffd44,2024-06-23,2024-06-29,Dependent drug abuse (disorder),123.06,0
+27d6ed58-c45d-3c71-fa75-08d14cfffd44,2025-03-22,2025-03-27,Dependent drug abuse (disorder),123.06,0
+2e5d4a12-e923-f83a-48b3-9db6608f2c36,2026-01-22,2026-01-25,Dependent drug abuse (disorder),123.06,0
+2eaac4e4-dbe5-6f2e-6437-be6db7e9eee4,2024-09-25,2024-10-19,Dependent drug abuse (disorder),123.06,0
+36ca4133-1d03-e284-e5c1-4792b3d54998,2024-03-13,2024-03-26,Chronic obstructive bronchitis (disorder),302764.34,0
+36e26d13-7b36-503c-aeaf-f0cb3efc9699,2026-05-20,2026-05-21,Sterilization requested (situation),4257.92,0
+37176d99-dd5e-52d3-8a6c-61a32b168b81,2025-10-25,2025-10-26,Chronic congestive heart failure (disorder),3848.78,0
+3907f211-1de9-769a-679f-b6725faf21c4,2024-04-26,2024-05-02,Dependent drug abuse (disorder),123.06,0
+3907f211-1de9-769a-679f-b6725faf21c4,2025-10-18,2025-10-25,Dependent drug abuse (disorder),123.06,0
+3c353b06-7ffe-80d3-0ff1-96157fa85b72,2025-03-02,2025-03-04,Dependent drug abuse (disorder),123.06,0
+3cdbf085-96f4-c4f6-9172-ec215e3e6c87,2025-04-16,2025-04-17,Rupture of patellar tendon (disorder),8819.45,0
+3e11f22d-1706-e764-2423-79e93092827c,2025-04-13,2025-04-14,Dependent drug abuse (disorder),123.06,0
+3e93d0fd-bc2d-4155-68bf-ded3f9a89d11,2024-01-21,2024-02-01,Dependent drug abuse (disorder),123.06,0
+436119f7-4351-1a51-fe78-553c8db66550,2025-01-24,2025-01-29,Appendicitis (disorder),6083.62,0
+46cdf300-95eb-7230-e419-e90e3591db39,2024-02-09,2024-02-28,Pulmonary emphysema (disorder),302764.34,0
+46daa482-fbcb-0a4d-e590-62d400c0bd61,2025-11-15,2025-11-18,Dependent drug abuse (disorder),123.06,0
+47ff9a85-bf77-0a47-bad4-3a90300dc1cd,2024-11-11,2024-11-23,Meningomyelocele (disorder),2066.46,0
+4c0f5afc-2787-260c-01e0-893c2f132109,2025-07-25,2025-07-26,Sterilization requested (situation),15204.95,0
+4f5047dd-f287-7e04-44cb-d7049b23c548,2026-01-26,2026-01-27,Aortic valve stenosis (disorder),2017.23,0
+4f5047dd-f287-7e04-44cb-d7049b23c548,2026-03-06,2026-03-10,Aortic valve stenosis (disorder),19471.31,0
+549d5b7a-9f50-5b11-f37d-784afbe10c17,2023-12-01,2023-12-02,Dependent drug abuse (disorder),123.06,0
+5726c694-adc7-28fc-ad6e-0379d45b14d3,2026-09-17,2026-09-18,Sterilization requested (situation),4257.92,0
+5b3fc909-c2ee-cb63-12e0-949393bf95f8,2025-05-06,2025-05-16,Dependent drug abuse (disorder),123.06,0
+5b3fc909-c2ee-cb63-12e0-949393bf95f8,2026-06-20,2026-06-25,Dependent drug abuse (disorder),123.06,0
+5e44b8cd-e809-55ab-625a-589203f7513b,2026-01-02,2026-01-03,Tubal pregnancy (disorder),3556.39,0
+609582bb-f6e8-f426-e74a-d75a7950e9ef,2024-01-10,2024-01-11,Acute non-ST segment elevation myocardial infarction (disorder),12004.42,0
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2023-12-16,2023-12-22,Non-small cell carcinoma of lung  TNM stage 1 (disorder),56232.30,0
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2024-01-23,2024-01-30,Non-small cell carcinoma of lung  TNM stage 1 (disorder),94336.34,1
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2024-02-28,2024-03-10,Non-small cell carcinoma of lung  TNM stage 1 (disorder),118238.85,0
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2024-04-10,2024-04-16,Non-small cell carcinoma of lung  TNM stage 1 (disorder),73552.56,0
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2024-05-20,2024-05-28,Non-small cell carcinoma of lung  TNM stage 1 (disorder),70004.81,0
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2024-06-28,2024-07-10,Non-small cell carcinoma of lung  TNM stage 1 (disorder),139913.97,0
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2024-08-10,2024-08-21,Non-small cell carcinoma of lung  TNM stage 1 (disorder),103312.15,1
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2024-09-19,2024-09-22,Non-small cell carcinoma of lung  TNM stage 1 (disorder),40297.21,0
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2024-10-26,2024-11-03,Non-small cell carcinoma of lung  TNM stage 1 (disorder),65040.96,1
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2024-12-02,2024-12-06,Non-small cell carcinoma of lung  TNM stage 1 (disorder),36918.24,0
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2025-01-06,2025-01-11,Non-small cell carcinoma of lung  TNM stage 1 (disorder),25334.21,0
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2025-02-11,2025-02-14,Non-small cell carcinoma of lung  TNM stage 1 (disorder),30021.18,0
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2025-03-21,2025-03-26,Non-small cell carcinoma of lung  TNM stage 1 (disorder),79907.09,0
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2025-04-27,2025-05-04,Non-small cell carcinoma of lung  TNM stage 1 (disorder),60432.99,1
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2025-06-01,2025-06-06,Non-small cell carcinoma of lung  TNM stage 1 (disorder),32752.35,1
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2025-07-05,2025-07-08,Non-small cell carcinoma of lung  TNM stage 1 (disorder),23186.00,0
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2025-08-21,2025-09-05,Non-small cell carcinoma of lung  TNM stage 1 (disorder),180998.74,0
+6213d173-21f3-e54a-214c-bbb5ee1cc9ea,2025-10-06,2025-10-12,Non-small cell carcinoma of lung  TNM stage 1 (disorder),56666.78,0
+62a4ef9a-7a94-2f78-f397-16ab6434bcfa,2025-07-20,2025-07-24,Dependent drug abuse (disorder),123.06,0
+64b98026-b0bc-fc32-eae9-d7382567496d,2024-11-25,2024-12-01,Dependent drug abuse (disorder),123.06,0
+64b98026-b0bc-fc32-eae9-d7382567496d,2025-06-12,2025-06-14,Awaiting transplantation of kidney (situation),1910.13,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2023-11-20,2023-12-05,Non-small cell carcinoma of lung  TNM stage 1 (disorder),168621.77,1
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2024-01-02,2024-01-08,Non-small cell carcinoma of lung  TNM stage 1 (disorder),78898.16,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2024-02-08,2024-02-13,Non-small cell carcinoma of lung  TNM stage 1 (disorder),31458.45,1
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2024-03-13,2024-03-18,Non-small cell carcinoma of lung  TNM stage 1 (disorder),52819.75,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2024-04-21,2024-04-25,Non-small cell carcinoma of lung  TNM stage 1 (disorder),25820.06,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2024-05-26,2024-06-03,Non-small cell carcinoma of lung  TNM stage 1 (disorder),78211.45,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2024-07-07,2024-07-15,Non-small cell carcinoma of lung  TNM stage 1 (disorder),113162.11,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2024-08-17,2024-08-22,Non-small cell carcinoma of lung  TNM stage 1 (disorder),47675.17,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2024-09-23,2024-09-28,Non-small cell carcinoma of lung  TNM stage 1 (disorder),25820.06,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2024-10-31,2024-11-04,Non-small cell carcinoma of lung  TNM stage 1 (disorder),36324.87,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2024-12-05,2024-12-10,Non-small cell carcinoma of lung  TNM stage 1 (disorder),45631.44,1
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2025-01-07,2025-01-11,Non-small cell carcinoma of lung  TNM stage 1 (disorder),47525.30,1
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2025-02-10,2025-02-18,Non-small cell carcinoma of lung  TNM stage 1 (disorder),105804.62,1
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2025-03-19,2025-03-24,Non-small cell carcinoma of lung  TNM stage 1 (disorder),33308.96,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2025-04-27,2025-05-01,Non-small cell carcinoma of lung  TNM stage 1 (disorder),43331.53,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2025-06-04,2025-06-09,Non-small cell carcinoma of lung  TNM stage 1 (disorder),65223.36,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2025-07-12,2025-07-20,Non-small cell carcinoma of lung  TNM stage 1 (disorder),90309.34,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2025-08-23,2025-08-27,Non-small cell carcinoma of lung  TNM stage 1 (disorder),48754.29,1
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2025-09-01,2025-09-07,Dependent drug abuse (disorder),123.06,1
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2025-10-06,2025-10-09,Non-small cell carcinoma of lung  TNM stage 1 (disorder),38133.37,0
+6709115d-c57b-1ab4-280b-d6f14ae316e2,2025-11-08,2025-11-23,Non-small cell carcinoma of lung  TNM stage 1 (disorder),149396.00,0
+6e633594-09e2-25e6-6196-60fd962ae0ff,2025-06-14,2025-06-15,Dependent drug abuse (disorder),123.06,0
+762a3558-448b-44d3-f510-6bca453b7583,2025-11-09,2025-11-10,Sterilization requested (situation),4257.92,0
+7674d057-cecc-f19d-d054-869cf4206ffa,2026-09-11,2026-09-22,Dependent drug abuse (disorder),123.06,0
+76eefef6-e761-4c4b-7939-d7e5397e308f,2026-10-01,2026-10-07,Dependent drug abuse (disorder),123.06,0
+80fc1af1-4759-cd77-66fe-2e1ec96b4645,2026-09-08,2026-09-10,Acute non-ST segment elevation myocardial infarction (disorder),32683.42,0
+84c24371-3f5e-cd14-2d35-c0b25cc77ac7,2025-12-24,2025-12-26,Dependent drug abuse (disorder),123.06,0
+895b0d82-f6ad-cf00-c0f7-79f72f2017dc,2025-11-04,2025-11-06,Abnormal findings diagnostic imaging heart+coronary circulat (finding),72503.74,1
+895b0d82-f6ad-cf00-c0f7-79f72f2017dc,2025-11-07,2025-11-08,History of coronary artery bypass grafting (situation),2066.46,0
+8980bafc-7f9e-4344-75fd-90387cf5affd,2024-02-08,2024-02-11,Rupture of patellar tendon (disorder),11087.02,0
+8ba21f66-822a-f444-8b4c-a13a437e2b85,2026-04-18,2026-04-19,Acute ST segment elevation myocardial infarction (disorder),11591.44,0
+8d437c5b-2f93-cb0c-1197-45fc8d0e3d51,2024-08-30,2024-09-04,Appendicitis (disorder),6393.81,0
+910d5791-dec5-5f3b-8957-b7f55858d345,2025-07-19,2025-07-20,Sterilization requested (situation),11174.39,0
+9112a3c2-9433-28e2-930a-0acc47132dd5,2024-05-05,2024-05-10,Dependent drug abuse (disorder),123.06,0
+91d14322-1c8c-c7e5-7375-4a8c4096ef47,2025-03-24,2025-03-25,Malignant neoplasm of colon (disorder),12097.99,0
+91f5949d-1321-6e82-3068-f6e130d429c4,2026-06-09,2026-06-14,Dependent drug abuse (disorder),123.06,0
+9441fcef-40d0-d0d1-e2b5-ac655dfdd902,2024-11-26,2024-12-08,Abnormal findings diagnostic imaging heart+coronary circulat (finding),214963.84,0
+949c61ba-f4a4-9668-2eaf-ac3ab52715dc,2026-04-09,2026-04-16,Dependent drug abuse (disorder),123.06,0
+96be4a2a-b38b-d701-9b22-b20ebbf9c26b,2025-04-09,2025-04-29,Dependent drug abuse (disorder),123.06,0
+986ac1fc-0a09-6ea4-a052-7c6bb639aced,2025-08-06,2025-08-09,Dependent drug abuse (disorder),123.06,0
+998cb9cd-69df-077d-1e27-bcbd9b697d2d,2025-09-22,2025-10-07,Awaiting transplantation of kidney (situation),10368.06,0
+a2eccba7-d1ec-89c5-d48b-bf334de9f070,2026-08-25,2026-08-26,Sterilization requested (situation),4257.92,0
+a760a01f-c65a-6dda-fe23-862606e52e60,2024-05-19,2024-05-20,Dependent drug abuse (disorder),123.06,0
+a8626771-2ae1-bb16-0a92-2116f1d0774d,2024-05-16,2024-05-17,Acute myeloid leukemia (disorder),8555.65,0
+aa1918c9-89a9-a524-d125-5c73fa2f34c8,2024-02-15,2024-02-20,Dependent drug abuse (disorder),123.06,0
+aa1918c9-89a9-a524-d125-5c73fa2f34c8,2024-09-24,2024-09-28,Dependent drug abuse (disorder),123.06,0
+aa5d4c8d-dc3b-ca1c-50ca-dafacbcd59e6,2026-10-12,2026-10-20,Injury of anterior cruciate ligament (disorder),11723.49,0
+ad19b083-31da-40a4-1be6-868eccec2ed4,2026-10-23,2026-10-28,Chronic congestive heart failure (disorder),11289.55,0
+aeed0919-e70b-7634-84e5-f7727bb9cff5,2024-08-02,2024-08-04,Injury of anterior cruciate ligament (disorder),8819.45,0
+b1192b0b-4b5d-9e69-f91a-6a9203bd833e,2026-08-23,2026-08-31,Dependent drug abuse (disorder),123.06,0
+bb82f07e-5a63-ddc4-be1f-c11d68864ebe,2024-04-29,2024-05-05,Dependent drug abuse (disorder),123.06,0
+bb82f07e-5a63-ddc4-be1f-c11d68864ebe,2025-03-30,2025-04-18,Dependent drug abuse (disorder),123.06,0
+bb82f07e-5a63-ddc4-be1f-c11d68864ebe,2026-02-03,2026-02-22,Chronic obstructive bronchitis (disorder),302764.34,0
+bc153d25-7963-96f7-45ee-0d58c00e7984,2026-02-09,2026-02-10,Sterilization requested (situation),6892.08,0
+bce7137a-fbca-037c-93c7-fb3ec04f142a,2024-06-04,2024-06-05,Sleep disorder (disorder),1080.10,0
+c36827ea-debb-1a50-fff5-1617a66e9d03,2024-12-09,2024-12-10,Dependent drug abuse (disorder),123.06,0
+c504294c-9750-7d1f-ed9a-88bb867ad639,2024-09-23,2024-09-24,Sleep disorder (disorder),1108.09,0
+c765a944-bf18-da74-074b-c27d44b857ee,2025-06-14,2025-06-17,Acute non-ST segment elevation myocardial infarction (disorder),12004.42,0
+cae415cd-140a-f841-ab3a-524f8cd99212,2025-03-17,2025-03-18,Aortic valve stenosis (disorder),2017.23,0
+cae415cd-140a-f841-ab3a-524f8cd99212,2025-04-25,2025-05-03,Aortic valve stenosis (disorder),12422.77,0
+d19ea79d-6091-46db-52b5-bbc4df5d0a52,2024-11-26,2024-11-28,Chronic congestive heart failure (disorder),5806.00,1
+d19ea79d-6091-46db-52b5-bbc4df5d0a52,2024-12-11,2024-12-22,Chronic congestive heart failure (disorder),18497.53,0
+d494f08d-5235-169b-51b4-147d29ae1931,2024-01-28,2024-01-29,Aortic valve stenosis (disorder),2017.23,0
+d494f08d-5235-169b-51b4-147d29ae1931,2024-03-14,2024-03-17,Aortic valve stenosis (disorder),151263.93,0
+d801ecc8-5550-6d00-2264-5fb994dad21a,2024-06-26,2024-07-22,Dependent drug abuse (disorder),123.06,0
+d801ecc8-5550-6d00-2264-5fb994dad21a,2025-07-14,2025-07-16,Dependent drug abuse (disorder),123.06,0
+dd37637d-1db2-1542-9718-165747458eed,2025-03-31,2025-04-03,History of coronary artery bypass grafting (situation),28705.10,0
+dfea2582-3220-0232-6b13-8ae283e5136f,2025-06-19,2025-06-22,Abnormal findings diagnostic imaging heart+coronary circulat (finding),64385.54,1
+dfea2582-3220-0232-6b13-8ae283e5136f,2025-07-20,2025-07-21,History of coronary artery bypass grafting (situation),2066.46,0
+e13b59ca-652d-6086-924d-a075602ca2f4,2025-03-08,2025-03-10,Chronic obstructive bronchitis (disorder),15876.16,0
+e5109bef-1497-7ef7-a7e3-0cb2cd87c938,2026-09-24,2026-09-25,Chronic congestive heart failure (disorder),5815.93,0
+e5ca0f11-d115-fcaa-330e-5d65c13e61da,2026-07-01,2026-07-03,Dependent drug abuse (disorder),123.06,0
+e7f12cc2-a83d-a311-d6fe-b94bb011a385,2025-02-28,2025-03-04,Dependent drug abuse (disorder),123.06,0
+efc8bcbd-0142-de30-6775-0739a20c945f,2024-08-04,2024-08-08,Abnormal findings diagnostic imaging heart+coronary circulat (finding),59757.25,0
+f110d951-246e-29fb-4a27-7cbf090bfe66,2025-03-08,2025-03-12,Tubal pregnancy (disorder),13626.20,0
+f21d0e40-1eef-262a-89b3-80f02951ee5c,2026-03-23,2026-03-27,Dependent drug abuse (disorder),123.06,0
+f3d376d1-500c-86af-33d3-29b7860ccbe2,2023-12-06,2023-12-08,Injury of tendon of the rotator cuff of shoulder (disorder),33451.08,0
+f8e1009b-3cae-5ddb-0672-77194b9ff0fc,2025-12-30,2026-01-01,Dependent drug abuse (disorder),123.06,0
+f9eb5405-7343-6591-7d90-416de2e362d7,2026-02-06,2026-02-07,Sterilization requested (situation),8270.62,0
+fe61022d-3e5d-d849-4df4-6bbac380062c,2026-08-25,2026-08-26,Appendicitis (disorder),24113.00,0

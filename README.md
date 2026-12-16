@@ -195,4 +195,4 @@ python scripts/render_dashboard_previews.py
 
 ---
 
-**Jahnavi Reddy Gujju** · M.S. Health & Bioinformatics, Grand Valley State University · [GitHub](https://github.com/jahnavi-2116)
+**Jahnavi Reddy Gujju** · M.S. Health & Bioinformatics, Grand Valley State University · [LinkedIn](https://www.linkedin.com/in/jahnavi-gujju-0591aa445) · [GitHub](https://github.com/jahnavi-2116)

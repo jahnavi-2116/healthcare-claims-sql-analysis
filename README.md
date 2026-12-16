@@ -92,7 +92,26 @@ The reporting views feed a six-page dashboard: **Overview, Cost drivers, Readmis
 
 **Interactive web dashboard (finished).** [`dashboard/web/index.html`](dashboard/web/index.html) is one self-contained file: download it and open it in any browser, no install or internet needed. Charts show details on hover, most pages add a detail table (top visit reasons, PMPM by payer and year, the diabetes outreach list, every data quality check), and it follows light or dark mode. Every number is computed in the browser from the mart extracts, and [`scripts/verify_dashboard.js`](scripts/verify_dashboard.js) runs the same code against the SQL results in `results/`: **216 of 216 checks match**, for the totals and the payer, year, age-band and reason breakdowns.
 
-**Power BI kit.** [`dashboard/powerbi/`](dashboard/powerbi/) rebuilds the same report in Power BI Desktop from the CSVs in [`dashboard/data/`](dashboard/data/), no PostgreSQL needed: a matching theme, all 31 DAX measures added in one step, typed Power Query loads, and a [page-by-page build guide](dashboard/powerbi/BUILD_GUIDE.md) that ends with the numbers each card must show. The design spec is in [`dashboard/POWER_BI_SPEC.md`](dashboard/POWER_BI_SPEC.md).
+**Power BI report (finished).** [`dashboard/healthcare_claims.pbix`](dashboard/healthcare_claims.pbix) is the same six pages built in Power BI Desktop, with synced year, payer-type and age-band slicers. The data is imported, so the file opens with every chart filled in. To refresh it from the CSVs in [`dashboard/data/`](dashboard/data/), go to Transform data > Manage parameters and point `DataFolder` at that folder on your machine. Its cards match the SQL results: 1,019 patients, 14,452 visits, $54.2M total cost, 74.8% payer coverage, 10.3% readmissions and 74.5% HbA1c testing.
+
+![Power BI overview page](docs/dashboard/powerbi/1_overview.png)
+
+<details>
+<summary>The other five Power BI pages</summary>
+
+| Cost drivers | Readmissions |
+|---|---|
+| ![Power BI cost drivers page](docs/dashboard/powerbi/2_cost_drivers.png) | ![Power BI readmissions page](docs/dashboard/powerbi/3_readmissions.png) |
+| **Payers & PMPM** | **Diabetes care gap** |
+| ![Power BI payers and PMPM page](docs/dashboard/powerbi/4_payers_pmpm.png) | ![Power BI diabetes care gap page](docs/dashboard/powerbi/5_diabetes_care_gap.png) |
+| **Data quality** | |
+| ![Power BI data quality page](docs/dashboard/powerbi/6_data_quality.png) | |
+
+</details>
+
+**Power BI kit.** [`dashboard/powerbi/`](dashboard/powerbi/) rebuilds the report from scratch in Power BI Desktop from the same CSVs, no PostgreSQL needed: a matching theme, all 31 DAX measures added in one step, typed Power Query loads, and a [page-by-page build guide](dashboard/powerbi/BUILD_GUIDE.md) that ends with the numbers each card must show. The design spec is in [`dashboard/POWER_BI_SPEC.md`](dashboard/POWER_BI_SPEC.md).
+
+**Web dashboard previews:**
 
 | Cost drivers | Readmissions |
 |---|---|
@@ -100,7 +119,7 @@ The reporting views feed a six-page dashboard: **Overview, Cost drivers, Readmis
 | **Payers & PMPM** | **Diabetes care gap** |
 | ![Payers and PMPM page](docs/dashboard/4_payers_pmpm.png) | ![Diabetes care gap page](docs/dashboard/5_diabetes.png) |
 
-The preview images are drawn by [`scripts/render_dashboard_previews.py`](scripts/render_dashboard_previews.py) from the dashboard's own data and chart code, with no filters set.
+The web preview images are drawn by [`scripts/render_dashboard_previews.py`](scripts/render_dashboard_previews.py) from the dashboard's own data and chart code, with no filters set.
 
 ## Run it yourself
 
@@ -145,8 +164,10 @@ python scripts/render_dashboard_previews.py
 │   ├── data/                        CSV extracts of the nine mart views
 │   ├── web/                         interactive dashboard (index.html) and its source
 │   ├── powerbi/                     theme, DAX measures, load queries, build guide
+│   ├── healthcare_claims.pbix       finished Power BI report
 │   └── POWER_BI_SPEC.md             report design spec
 ├── docs/                            ERD, data dictionary, charts, dashboard previews
+│                                    and Power BI screenshots
 ├── scripts/                         run_all.sh, make_charts.py, dashboard build,
 │                                    check and preview scripts
 └── data/README.md                   how to generate the data

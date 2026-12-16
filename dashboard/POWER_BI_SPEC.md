@@ -1,6 +1,6 @@
 # Power BI dashboard: build spec
 
-This is the design spec for `healthcare_claims.pbix`. To build it, follow [`powerbi/BUILD_GUIDE.md`](powerbi/BUILD_GUIDE.md), which uses the kit in [`powerbi/`](powerbi/): a theme, every measure in one pasteable file, typed load queries and a click-by-click guide. The finished interactive version of the same report is the web dashboard in [`web/`](web/). Everything the report needs is already in the database as the `mart` views (see `sql/04_views.sql`), so the dashboard holds no business logic of its own: every number on it can be traced back to a SQL file in this repo.
+This is the design spec for [`healthcare_claims.pbix`](healthcare_claims.pbix), which is finished; screenshots of each page are in [`docs/dashboard/powerbi/`](../docs/dashboard/powerbi/). To build it, follow [`powerbi/BUILD_GUIDE.md`](powerbi/BUILD_GUIDE.md), which uses the kit in [`powerbi/`](powerbi/): a theme, every measure in one pasteable file, typed load queries and a click-by-click guide. The finished interactive version of the same report is the web dashboard in [`web/`](web/). Everything the report needs is already in the database as the `mart` views (see `sql/04_views.sql`), so the dashboard holds no business logic of its own: every number on it can be traced back to a SQL file in this repo.
 
 ## 1. Connect
 

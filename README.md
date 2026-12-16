@@ -6,7 +6,7 @@ An end-to-end analytics project on a 13-table synthetic claims database: 1,117 M
 
 > All data is synthetic, generated with [Synthea](https://github.com/synthetichealth/synthea). No real patients, no PHI.
 
-![Dashboard overview](docs/dashboard/1_overview.png)
+![Power BI dashboard overview](docs/dashboard/powerbi/1_overview.png)
 
 ---
 
@@ -31,6 +31,17 @@ Study window: **Dec 1, 2023 – Nov 30, 2026** (36 months). 14,452 visits, $54.2
 <img src="docs/charts/utilization_trend.png" width="49%" alt="Monthly visits by care setting, 3-month rolling average">
 <img src="docs/charts/pmpm_by_payer.png" width="49%" alt="Payer-paid PMPM by payer, 2025">
 </p>
+
+---
+
+## What I'd recommend
+
+If this were a real health plan's data, these are the four actions I would bring to the care management and finance teams. The data is synthetic and some groups are small, so each one is a starting point to confirm, not a final answer.
+
+1. **Put kidney care into the high-cost care management program.** The top 5% of patients drive 35.2% of cost, and early kidney disease linked to diabetes is 3 to 5 times more common in that group. Screening diabetic members for protein in the urine and CKD stage, and managing them early, targets the costliest group before they get there.
+2. **Work the HbA1c outreach list, starting with ages 45–64.** 24 diabetic adults had no HbA1c test in 12 months, and 17 of them are 45–64. The dashboard's outreach list gives the patient, age band and county, so outreach can start this month. In the HEDIS HbA1c control measure a member with no test counts as poorly controlled, so closing these gaps also lifts that score.
+3. **Manage readmissions patient by patient, not with a broad program.** 16 readmissions come from 6 patients, 11 of them from two lung cancer patients. A care manager assigned to those few people would do more than a plan-wide discharge program. Report the episode-linked 10.3% rate, as CMS does, so the number is comparable.
+4. **Review the two facilities that cost most above expected.** Facility 16 and Facility 27 run 26% and 20% above the cost expected for their mix of visits, about $660K together. A claims review of their visit types and coding is the next step before any contract conversation.
 
 ---
 
@@ -94,7 +105,7 @@ The reporting views feed a six-page dashboard: **Overview, Cost drivers, Readmis
 
 **Power BI report (finished).** [`dashboard/healthcare_claims.pbix`](dashboard/healthcare_claims.pbix) is the same six pages built in Power BI Desktop, with synced year, payer-type and age-band slicers. The data is imported, so the file opens with every chart filled in. To refresh it from the CSVs in [`dashboard/data/`](dashboard/data/), open Transform data > Data source settings and use Change Source to point each file at that folder on your machine. Its cards match the SQL results: 1,019 patients, 14,452 visits, $54.2M total cost, 74.8% payer coverage, 10.3% readmissions and 74.5% HbA1c testing.
 
-![Power BI overview page](docs/dashboard/powerbi/1_overview.png)
+The Overview page is shown at the top of this README.
 
 <details>
 <summary>The other five Power BI pages</summary>
@@ -113,11 +124,13 @@ The reporting views feed a six-page dashboard: **Overview, Cost drivers, Readmis
 
 **Web dashboard previews:**
 
-| Cost drivers | Readmissions |
+| Overview | Cost drivers |
 |---|---|
-| ![Cost drivers page](docs/dashboard/2_cost_drivers.png) | ![Readmissions page](docs/dashboard/3_readmissions.png) |
-| **Payers & PMPM** | **Diabetes care gap** |
-| ![Payers and PMPM page](docs/dashboard/4_payers_pmpm.png) | ![Diabetes care gap page](docs/dashboard/5_diabetes.png) |
+| ![Web dashboard overview](docs/dashboard/1_overview.png) | ![Cost drivers page](docs/dashboard/2_cost_drivers.png) |
+| **Readmissions** | **Payers & PMPM** |
+| ![Readmissions page](docs/dashboard/3_readmissions.png) | ![Payers and PMPM page](docs/dashboard/4_payers_pmpm.png) |
+| **Diabetes care gap** | |
+| ![Diabetes care gap page](docs/dashboard/5_diabetes.png) | |
 
 The web preview images are drawn by [`scripts/render_dashboard_previews.py`](scripts/render_dashboard_previews.py) from the dashboard's own data and chart code, with no filters set.
 

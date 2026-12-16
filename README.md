@@ -8,6 +8,8 @@ An end-to-end analytics project on a 13-table synthetic claims database: 1,117 M
 
 ![Power BI dashboard overview](docs/dashboard/powerbi/1_overview.png)
 
+**[Open the live interactive dashboard](https://jahnavi-2116.github.io/healthcare-claims-sql-analysis/dashboard/web/)** in your browser, no download or install needed.
+
 ---
 
 ## Key findings
@@ -101,7 +103,7 @@ Source issues found and how they were handled:
 
 The reporting views feed a six-page dashboard: **Overview, Cost drivers, Readmissions, Payers & PMPM, Diabetes care gap and Data quality**, with year, payer-type and age-band filters on every page.
 
-**Interactive web dashboard (finished).** [`dashboard/web/index.html`](dashboard/web/index.html) is one self-contained file: download it and open it in any browser, no install or internet needed. Charts show details on hover, most pages add a detail table (top visit reasons, PMPM by payer and year, the diabetes outreach list, every data quality check), and it follows light or dark mode. Every number is computed in the browser from the mart extracts, and [`scripts/verify_dashboard.js`](scripts/verify_dashboard.js) runs the same code against the SQL results in `results/`: **216 of 216 checks match**, for the totals and the payer, year, age-band and reason breakdowns.
+**Interactive web dashboard (finished).** [Open it live here](https://jahnavi-2116.github.io/healthcare-claims-sql-analysis/dashboard/web/). It is one self-contained file, [`dashboard/web/index.html`](dashboard/web/index.html), so you can also download it and open it in any browser with no internet. Charts show details on hover, most pages add a detail table (top visit reasons, PMPM by payer and year, the diabetes outreach list, every data quality check), and it follows light or dark mode. Every number is computed in the browser from the mart extracts, and [`scripts/verify_dashboard.js`](scripts/verify_dashboard.js) runs the same code against the SQL results in `results/`: **216 of 216 checks match**, for the totals and the payer, year, age-band and reason breakdowns.
 
 **Power BI report (finished).** [`dashboard/healthcare_claims.pbix`](dashboard/healthcare_claims.pbix) is the same six pages built in Power BI Desktop, with synced year, payer-type and age-band slicers. The data is imported, so the file opens with every chart filled in. To refresh it from the CSVs in [`dashboard/data/`](dashboard/data/), open Transform data > Data source settings and use Change Source to point each file at that folder on your machine. Its cards match the SQL results: 1,019 patients, 14,452 visits, $54.2M total cost, 74.8% payer coverage, 10.3% readmissions and 74.5% HbA1c testing.
 
